@@ -1,0 +1,3403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IEG Initial Assessment — V3.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_drop_down_circle,auto_stories,check_circle,ear_sound,edit_document,function,hand_gesture,home,ink_highlighter,photo_camera,settings_accessibility,split_scene_down,split_scene_right,thumb_up,timer,timer_off" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+<style>.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+/* ═══ FOCUS STATES ═══ */
+input:focus, select:focus, textarea:focus,
+.field input:focus, .field select:focus,
+.written-resp:focus, .maths-inp:focus {
+  outline: none !important;
+  border-color: #A9C822 !important;
+  box-shadow: 0 0 0 3px rgba(169,200,34,.2) !important;
+}
+.grade-pill:focus-within {
+  border-color: #A9C822 !important;
+  box-shadow: 0 0 0 3px rgba(169,200,34,.2) !important;
+}
+.grade-pill select:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+button:focus { outline: none !important; }
+.icon-btn:focus, .timer-icon-btn:focus,
+button.icon-btn:focus, button.timer-icon-btn:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+</style>
+<style>
+:root{
+  --teal:#31B7BC;--green:#A9C822;--yellow:#FFDD00;--dark:#343537;--charcoal:#1C2126;
+  --mid-grey:#7D7C7B;--light-bg:#F2F2F0;--card-bg:#FFFFFF;--body-bg:#EEEEED;
+  --text-primary:#1C2126;--text-secondary:#7D7C7B;--border:rgba(28,33,38,.12);--input-bg:#FFFFFF;
+  --grad:linear-gradient(90deg,#FFDD00 0%,#A9C822 50%,#31B7BC 100%);
+  --success:#76B837;--danger:#D70929;--warning:#FFCE44;--icon:#343537;
+  --overlay-tint:transparent;
+}
+[data-dark="true"]{
+  --body-bg:#111318;--card-bg:#1E2128;--text-primary:#EEF0F4;--text-secondary:#8A919E;
+  --border:rgba(238,240,244,.1);--input-bg:#252830;--light-bg:#252830;--icon:#C0C6D0;--teal:#A9C822;
+  --panel-bg:#1A1D24;
+}
+[data-dark="true"] body{background:var(--body-bg);}
+[data-dark="true"] #r-texts,[data-dark="true"] #r-qpanel,[data-dark="true"] #w-prompt-panel,[data-dark="true"] #w-editor-panel{background:var(--panel-bg)!important;}
+[data-dark="true"] .r-text-panel,
+[data-dark="true"] .r-q-card,
+[data-dark="true"] .writing-prompt-card,
+[data-dark="true"] .writing-inner{background:var(--card-bg)!important;}
+[data-dark="true"] .r-text-panel p,
+[data-dark="true"] .r-q-card,
+[data-dark="true"] #w-ed{color:var(--text-primary)!important;}
+[data-dark="true"] .mod-msg,
+[data-dark="true"] .grade-pill,
+[data-dark="true"] .gcse-question{background:var(--input-bg)!important;}
+[data-dark="true"] .w-toolbar,
+[data-dark="true"] .writing-outer{background:var(--input-bg)!important;}
+/* In dark mode, teal → gradient */
+[data-dark="true"] .r-section-lbl,[data-dark="true"] .eyebrow{-webkit-text-fill-color:transparent;background:var(--grad);-webkit-background-clip:text;background-clip:text;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{font-family:'Montserrat',sans-serif;background:var(--body-bg);color:var(--text-primary);min-height:100vh;transition:background .3s,color .3s;}
+.overlay-target{position:relative;}
+.overlay-target::after{content:'';position:absolute;inset:0;background:var(--overlay-tint);pointer-events:none;z-index:2;border-radius:inherit;transition:background .3s;}
+.screen{display:none;min-height:100vh;flex-direction:column;}
+.screen.active{display:flex;}
+
+/* TOPBAR */
+.topbar{background:var(--card-bg);border-bottom:1px solid var(--border);padding:0 1.5rem;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;flex-shrink:0;}
+.logo-wrap{display:flex;align-items:center;gap:10px;}
+.logo-mark{width:32px;height:32px;background:var(--grad);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-mark span{font-size:11px;font-weight:700;color:white;letter-spacing:-.5px;}
+.logo-text{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--text-secondary);}
+.topbar-r{display:flex;align-items:center;gap:12px;}
+
+/* BUTTONS */
+.btn-grad{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:.7rem 1.4rem;background:var(--grad);color:white;font-family:'Montserrat',sans-serif;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;border:none;border-radius:50px;cursor:pointer;transition:transform .15s,opacity .15s;box-shadow:0 4px 16px rgba(49,183,188,.25);white-space:nowrap;}
+.btn-grad:hover{transform:translateY(-2px);opacity:.95;}
+.btn-grad:active{transform:translateY(0);}
+
+.btn-grad:disabled{opacity:.35;cursor:not-allowed;transform:none;}
+.btn-grad-wide{width:100%;padding:.9rem 2rem;font-size:.875rem;}
+.btn-ghost{display:inline-flex;align-items:center;gap:6px;padding:.6rem 1.2rem;background:transparent;font-family:'Montserrat',sans-serif;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;border:1.5px solid var(--border);border-radius:50px;cursor:pointer;color:var(--text-secondary);transition:border-color .2s,color .2s;white-space:nowrap;}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal);}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:transparent;border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--icon);transition:background .2s,color .2s,border-color .2s;overflow:hidden;flex-shrink:0;outline:none;}
+.icon-btn:hover{background:var(--grad);color:white;border-color:transparent;}
+
+
+
+/* CARD */
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;padding:2.5rem;width:100%;position:relative;z-index:10;}
+.card-sm{max-width:560px;}.card-md{max-width:700px;}.card-lg{max-width:920px;}
+
+/* TYPE */
+.eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--teal);margin-bottom:8px;}
+h1{font-family:'Montserrat',sans-serif;font-size:2.4rem;font-weight:800;line-height:1.15;color:var(--text-primary);margin-bottom:.75rem;}
+h2{font-family:'Montserrat',sans-serif;font-size:1.35rem;font-weight:700;color:var(--text-primary);margin-bottom:.5rem;}
+.sub{font-size:.875rem;color:var(--text-secondary);line-height:1.65;margin-bottom:1.5rem;}
+.grad-text{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:italic;font-family:'Fraunces',serif;}
+
+/* FORM */
+.field{margin-bottom:1.25rem;}
+.field label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--text-secondary);margin-bottom:6px;}
+.field input,.field select{width:100%;padding:.75rem 1.25rem;border:1.5px solid var(--border);border-radius:50px;font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:500;background:var(--input-bg);color:var(--text-primary);outline:none!important;transition:border-color .15s,box-shadow .2s;}
+
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.btn-google{width:100%;padding:.8rem 1.5rem;background:var(--input-bg);border:1.5px solid var(--border);border-radius:50px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Montserrat',sans-serif;font-size:.875rem;font-weight:600;color:var(--text-primary);transition:border-color .2s,box-shadow .2s;margin-bottom:1.25rem;}
+.btn-google:hover{border-color:var(--teal);}
+.divider{display:flex;align-items:center;gap:12px;margin:1.25rem 0;font-size:12px;color:var(--text-secondary);font-weight:600;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* COMPACT GRADES */
+.grades-compact{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:.75rem 0 1.25rem;}
+.grades-compact-row2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:0 0 1.25rem;}
+@media(max-width:500px){.grades-compact,.grades-compact-row2{grid-template-columns:1fr 1fr;}}
+.grade-pill{background:#F5F5F4;border:1.5px solid var(--border);border-radius:12px;padding:.75rem 1rem;transition:border-color .15s;}
+
+.grade-pill label{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--text-secondary);margin-bottom:6px;}
+.grade-pill select{width:100%;background:transparent;border:none;font-family:'Montserrat',sans-serif;font-size:.875rem;font-weight:600;color:var(--text-primary);outline:none!important;box-shadow:none!important;cursor:pointer;padding:0;appearance:none;-webkit-appearance:none;padding-right:1.5rem;}
+
+
+/* MODULE GRID */
+.module-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.25rem 0;}
+@media(max-width:620px){.module-grid{grid-template-columns:1fr;}}
+.mc{
+  position:relative;overflow:visible;
+  border:2px solid var(--border);border-radius:18px;
+  padding:1.5rem 1.25rem 1.25rem;cursor:pointer;
+  transition:border-color .25s,transform .15s,box-shadow .25s;
+  background:var(--card-bg);
+  display:flex;flex-direction:column;gap:0;
+  min-height:160px;
+}
+.mc:hover:not(.completed){
+  border-color:var(--teal);transform:translateY(-3px);
+  box-shadow:0 8px 28px rgba(49,183,188,.18);
+}
+/* Ghost background icon */
+.mc-bg-icon{
+  position:absolute;right:-16px;bottom:-12px;
+  opacity:.07;pointer-events:none;
+  transition:opacity .25s,transform .25s;
+}
+.mc:hover:not(.completed) .mc-bg-icon{opacity:.13;transform:scale(1.06) translate(2px,-2px);}
+[data-dark="true"] .mc-bg-icon{opacity:.1;}
+[data-dark="true"] .mc:hover:not(.completed) .mc-bg-icon{opacity:.18;}
+/* Foreground icon — no box */
+.mc-icon-fg{display:flex;align-items:center;margin-bottom:.65rem;}
+.mc-icon{display:none;}
+.mc-body h3{
+  font-family:'Montserrat',sans-serif;font-size:1rem;font-weight:700;color:#1b1c1e;margin-bottom:3px;line-height:1.2;
+}
+[data-dark="true"] .mc-body h3{color:#f0f4fa;}
+.mc-body p{font-size:.78rem;color:var(--text-secondary);margin:0;font-weight:500;}
+.mc-arrow{
+  position:absolute;bottom:1.1rem;right:1.1rem;
+  color:var(--border);transition:color .2s,transform .2s;
+}
+.mc:hover:not(.completed) .mc-arrow{color:var(--teal);transform:translateX(3px);}
+.mc.completed .mc-arrow{display:none;}
+.mc.completed .done-badge{display:flex!important;}
+.done-badge{position:absolute;top:10px;right:10px;width:24px;height:24px;background:var(--success);border-radius:50%;display:none;align-items:center;justify-content:center;z-index:5;}
+.done-badge{position:absolute;top:-9px;right:-9px;width:26px;height:26px;background:var(--success);border-radius:50%;display:none;align-items:center;justify-content:center;border:2.5px solid var(--card-bg);z-index:5;}
+.mc.completed .done-badge{display:flex;}
+.mc.completed{border-color:rgba(118,184,55,.45);background:rgba(118,184,55,.03);opacity:.78;cursor:default;}
+.mc.completed:hover{transform:none;box-shadow:none;}
+.mc.completed .mc-body h3{color:var(--success);}
+
+/* MODULE MESSAGE */
+.mod-msg{background:#F5F5F4;border-radius:12px;padding:.85rem 1.1rem;margin-bottom:1rem;display:flex;align-items:center;gap:10px;border:1px solid var(--border);}
+.mod-msg-txt{font-size:.875rem;line-height:1.6;flex:1;}
+
+/* TIMER */
+.timer-chip{display:none;}/* old chip hidden; new inline pill used */
+.timer-pill{display:flex;align-items:center;gap:0;background:var(--card-bg);border:1.5px solid var(--border);border-radius:50px;overflow:hidden;transition:max-width .25s ease, opacity .25s ease;max-width:0;opacity:0;}
+.timer-pill.open{max-width:160px;opacity:1;}
+.timer-pill-inner{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;white-space:nowrap;}
+.timer-val{font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--text-primary);}
+.timer-val.warn{color:var(--danger);}
+.timer-icon-btn{width:36px;height:36px;border-radius:50%;background:transparent;border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--icon);transition:background .2s,color .2s,border-color .2s;flex-shrink:0;overflow:hidden;outline:none;}
+.timer-icon-btn:hover{background:var(--grad);color:white;border-color:transparent;}
+.timer-icon-btn.active{background:var(--grad);color:white;border-color:transparent;}
+
+/* JCQ SNAPSHOT INDICATOR */
+.jcq-badge{display:none;align-items:center;gap:5px;background:rgba(118,184,55,.1);border:1px solid rgba(118,184,55,.3);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:600;color:#3a6a10;white-space:nowrap;}
+[data-dark="true"] .jcq-badge{color:#a0d060;}
+.jcq-badge.show{display:flex;}
+.jcq-badge 
+/* PROGRESS */
+.prog-bar{height:3px;background:var(--border);flex-shrink:0;}
+.prog-fill{height:100%;background:var(--grad);transition:width .5s cubic-bezier(.4,0,.2,1);}
+.prog-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--text-secondary);padding:8px 1.5rem 0;flex-shrink:0;}
+
+.content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;}
+.content-top{flex:1;display:flex;flex-direction:column;align-items:center;padding:1.5rem 1.5rem 2rem;}
+
+/* PASSAGE */
+
+
+/* Highlighter inline pill (same pattern as timer) */
+.hl-pill{display:flex;align-items:center;gap:0;background:var(--card-bg);border:1.5px solid var(--border);border-radius:50px;overflow:hidden;transition:max-width .25s ease, opacity .25s ease;max-width:0;opacity:0;}
+.hl-pill.open{max-width:200px;opacity:1;}
+.hl-pill-inner{display:flex;align-items:center;gap:5px;padding:4px 10px;white-space:nowrap;}
+
+/* READING SPLIT-SCREEN */
+.r-text-panel{background:white;border:1.5px solid var(--border);border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1.25rem;font-size:.9rem;line-height:1.85;box-shadow:0 1px 4px rgba(28,33,38,.06);}
+.r-text-panel h4{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#1b1c1e;margin-bottom:.75rem;}
+.r-text-panel p{margin-bottom:.85rem;color:var(--text-primary);}
+.r-text-panel p:last-child{margin-bottom:0;}
+.r-source-label{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:2px 8px;margin-bottom:.75rem;color:var(--text-secondary);}
+.r-q-card{background:white;border:1.5px solid var(--border);border-radius:16px;padding:1.5rem;box-shadow:0 1px 4px rgba(28,33,38,.06);margin-bottom:.75rem;}
+.r-section-lbl{font-size:12.5px;font-weight:700;margin-bottom:.6rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:inline-block;}
+/* Highlighter colours */
+.hl-yellow{background:#FFE566!important;color:#1a1200!important;border-radius:2px;}
+.hl-cyan{background:#93E4F0!important;color:#001a20!important;border-radius:2px;}
+.hl-lime{background:#B5ECA0!important;color:#001a00!important;border-radius:2px;}
+.hl-pink{background:#F9B8D0!important;color:#200010!important;border-radius:2px;}
+.hl-btn.active{border-color:var(--teal)!important;transform:scale(1.15);}
+/* Reading + Writing split layout */
+#r-split, #w-layout { display:flex; }
+#r-texts, #w-prompt-panel { transition: width .25s ease, height .25s ease; }
+#r-qpanel, #w-editor-panel { transition: width .25s ease, height .25s ease; }
+/* In stacked mode, cap panel height so both are visible */
+#r-split:not(.is-split) #r-texts { max-height:45vh; }
+#w-layout:not(.is-split) #w-prompt-panel { max-height:45vh; }
+/* When split (side by side), remove the max-height cap */
+#r-split.is-split #r-texts { max-height:none; }
+#w-layout.is-split #w-prompt-panel { max-height:none; }
+.w-area { min-height:180px; }
+@media(max-width:700px){
+  #r-split { flex-direction:column!important; }
+  #r-texts { width:100%!important; border-right:none!important; border-bottom:1px solid var(--border); }
+  #w-layout { flex-direction:column!important; }
+  #w-prompt-panel { width:100%!important; border-right:none!important; border-bottom:1px solid var(--border); }
+}
+
+.passage-box{background:var(--light-bg);border-left:4px solid var(--teal);border-radius:0 12px 12px 0;padding:1.25rem 1.5rem;margin-bottom:1.5rem;font-size:.9rem;line-height:1.75;}
+.question-text{font-family:'Montserrat',sans-serif;font-size:1rem;font-weight:600;line-height:1.55;margin-bottom:1.25rem;}
+.options{display:flex;flex-direction:column;gap:10px;}
+.opt{padding:.85rem 1.1rem;border:2px solid var(--border);border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:12px;font-size:.875rem;font-weight:500;background:var(--card-bg);transition:box-shadow .2s,border-color .2s,transform .1s;user-select:none;}
+.opt:hover:not(.locked){transform:translateX(3px);border-color:rgba(49,183,188,.4);}
+.opt.sel{border-color:transparent;box-shadow:0 0 0 2.5px #31B7BC,0 0 18px rgba(49,183,188,.28),0 0 30px rgba(169,200,34,.12);}
+.opt.locked{cursor:default;}
+.opt-ltr{width:28px;height:28px;border-radius:50%;background:var(--light-bg);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;color:var(--icon);transition:background .15s,color .15s;}
+.opt.sel .opt-ltr{background:var(--dark);color:var(--card-bg);}
+
+/* GCSE WRITTEN RESPONSE */
+.gcse-question{background:transparent;border-radius:14px;padding:0;margin-bottom:.5rem;}
+.gcse-marks{display:inline-flex;align-items:center;gap:4px;background:rgba(49,183,188,.1);border:1px solid rgba(49,183,188,.2);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:600;color:var(--teal);margin-bottom:.75rem;}
+.written-resp{width:100%;min-height:100px;padding:.85rem 1rem;border:1.5px solid var(--border);border-radius:14px;font-family:'Montserrat',sans-serif;font-size:.875rem;line-height:1.7;background:var(--input-bg);color:var(--text-primary);resize:vertical;outline:none;transition:border-color .2s;}
+/* written-resp focus handled by shared rule above */
+
+/* MATHS — side by side layout */
+.maths-row{display:flex;gap:1rem;align-items:flex-start;transition:all .35s cubic-bezier(.4,0,.2,1);}
+.maths-q-panel{flex:1;min-width:0;transition:flex .35s cubic-bezier(.4,0,.2,1);}
+.maths-calc-panel{width:0;overflow:hidden;transition:width .35s cubic-bezier(.4,0,.2,1);flex-shrink:0;}
+.maths-calc-panel.open{width:280px;}
+@media(max-width:680px){.maths-row{flex-direction:column;}.maths-calc-panel.open{width:100%;}}
+.maths-q{font-size:1.05rem;font-weight:600;line-height:1.55;margin-bottom:1.25rem;}
+.maths-inp{width:100%;padding:.8rem 1rem;border:1.5px solid var(--border);border-radius:10px;font-family:'Montserrat',sans-serif;font-size:1rem;font-weight:600;background:var(--input-bg);color:var(--text-primary);outline:none;transition:border-color .2s;margin-bottom:.75rem;}
+.maths-inp:focus{border-color:var(--teal);}
+.m-feedback{display:none;margin-top:.75rem;padding:.85rem 1rem;border-radius:10px;font-size:.875rem;background:rgba(49,183,188,.07);border:1px solid rgba(49,183,188,.2);}
+
+/* INLINE CALCULATOR (side panel) */
+.calc-inline{background:#1a1d23;border-radius:16px;padding:0;height:100%;min-height:400px;}
+[data-dark="true"] .calc-inline{background:#0E1116;}
+.ci-handle{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08);}
+.ci-label{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.3);}
+.ci-close{background:none;border:none;color:rgba(255,255,255,.4);cursor:pointer;display:flex;padding:3px;}
+.ci-close:hover{color:white;}
+.ci-display{padding:.85rem 1rem .5rem;text-align:right;}
+.ci-hist{font-family:'Montserrat',sans-serif;font-size:10px;color:rgba(255,255,255,.3);min-height:14px;margin-bottom:2px;}
+.ci-screen{font-family:'Montserrat',sans-serif;font-size:1.75rem;font-weight:700;color:white;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ci-tape{padding:0 1rem;max-height:40px;overflow-y:auto;}
+.ci-tape div{font-family:'Montserrat',sans-serif;font-size:9px;color:rgba(255,255,255,.22);text-align:right;margin-bottom:1px;}
+.ci-keys{padding:.4rem .6rem;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.ck{height:44px;border:none;border-radius:10px;font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:transform .08s;display:flex;align-items:center;justify-content:center;}
+.ck:active{transform:scale(.93);}
+.ck-n{background:rgba(255,255,255,.1);color:white;}.ck-n:hover{background:rgba(255,255,255,.16);}
+.ck-o{background:rgba(49,183,188,.22);color:#31B7BC;}.ck-o:hover{background:rgba(49,183,188,.35);}
+.ck-f{background:rgba(255,255,255,.06);color:rgba(255,255,255,.6);font-size:.75rem;}.ck-f:hover{background:rgba(255,255,255,.12);}
+.ck-e{background:var(--teal);color:white;}.ck-e:hover{opacity:.88;}
+.ck-c{background:rgba(215,9,41,.2);color:#D70929;}
+.ck-s2{grid-column:span 2;}
+.ci-adv{padding:0 .6rem .4rem;}
+
+/* WRITING */
+.writing-prompt-card{background:var(--card-bg);border:1.5px solid var(--border);border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1rem;box-shadow:0 1px 4px rgba(28,33,38,.06);user-select:text;-webkit-user-select:text;}
+.stimulus-box{background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:1rem 1.25rem;margin:.75rem 0;font-size:.875rem;line-height:1.75;font-style:italic;}
+.writing-outer{border-radius:14px;padding:2px;background:rgba(28,33,38,.14);transition:background .3s;}
+.writing-outer:focus-within{background:linear-gradient(90deg,#FFDD00 0%,#A9C822 50%,#31B7BC 100%);}
+.writing-inner{border-radius:12px;overflow:hidden;background:var(--card-bg);}
+.w-toolbar{display:flex;align-items:center;gap:3px;padding:8px 10px;background:var(--light-bg);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.tb-btn{width:32px;height:32px;border:none;border-radius:7px;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--icon);transition:background .15s;}
+.tb-btn:hover{background:var(--border);}
+.tb-btn .tb-sep{width:1px;height:20px;background:var(--border);margin:0 3px;}
+.w-area{width:100%;min-height:200px;padding:1rem 1.25rem;border:none;font-family:'Montserrat',sans-serif;font-size:.9rem;line-height:1.75;background:var(--input-bg);color:var(--text-primary);resize:vertical;outline:none;}
+.wc-row{display:flex;align-items:center;justify-content:space-between;margin-top:6px;}
+.wl-hint{display:inline-flex;align-items:center;gap:5px;background:rgba(49,183,188,.08);border:1px solid rgba(49,183,188,.2);border-radius:8px;padding:4px 10px;font-size:11px;font-weight:600;color:var(--teal);}
+.wl-hint .word-count{font-size:11px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;}
+
+/* RESULTS */
+.locked-icon{width:80px;height:80px;background:var(--light-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;border:2px solid var(--border);}
+.step-row{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--light-bg);border-radius:12px;font-size:.875rem;font-weight:600;margin-bottom:8px;}
+.sn{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+.s-ok{background:var(--success);color:white;}.s-wait{background:var(--warning);color:#554200;}
+
+/* A11Y MODAL */
+.a11y-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:300;display:none;align-items:flex-start;justify-content:flex-end;padding:70px 12px 0;}
+.a11y-bg.open{display:flex;animation:fi .2s ease;}
+.a11y-box{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:1.5rem;width:300px;max-height:80vh;overflow-y:auto;box-shadow:0 8px 40px rgba(0,0,0,.15);}
+.al{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-secondary);margin-bottom:8px;}
+.sw-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem;}
+.sw{width:32px;height:32px;border-radius:8px;cursor:pointer;border:2.5px solid transparent;transition:transform .1s,border-color .1s;}
+.sw:hover{transform:scale(1.1);}
+.sw.on{border-color:var(--teal);}
+.btn-row{display:flex;gap:6px;margin-bottom:1.25rem;}
+
+.sz{flex:1;padding:6px 4px;background:var(--light-bg);border:1.5px solid var(--border);border-radius:8px;cursor:pointer;text-align:center;font-family:'Montserrat',sans-serif;font-weight:600;color:var(--text-secondary);transition:border-color .15s,color .15s;}
+.sz.on{border-color:var(--teal);color:var(--teal);}
+.tog-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);}
+.tog-row:last-child{border-bottom:none;}
+.tog-lbl{font-size:.875rem;font-weight:600;}
+.tog{width:40px;height:22px;background:rgba(0,0,0,.15);border-radius:11px;position:relative;cursor:pointer;border:none;transition:background .2s;flex-shrink:0;}
+[data-dark="true"] .tog{background:rgba(255,255,255,.15);}
+.tog.on{background:var(--teal);}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;background:white;border-radius:50%;transition:left .2s;}
+.tog.on::after{left:21px;}
+
+/* LOADING */
+.load-bg{position:fixed;inset:0;background:rgba(28,33,38,.65);backdrop-filter:blur(4px);z-index:1000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;}
+.load-bg.show{display:flex;}
+.spin{width:48px;height:48px;border:3px solid rgba(255,255,255,.15);border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite;}
+.load-txt{color:white;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.15em;}
+.dots{display:flex;gap:6px;}
+.dots span{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 1.2s ease-in-out infinite;}
+.dots span:nth-child(2){animation-delay:.2s;}.dots span:nth-child(3){animation-delay:.4s;}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.ai{animation:fu .4s ease;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="s-login" class="screen active">
+  <!-- HERO — full bleed, multilingual welcome -->
+  <div id="login-hero" style="min-height:100vh;display:flex;flex-direction:column;background:var(--charcoal);position:relative;overflow:hidden;">
+
+    <!-- Gradient accent blobs -->
+    <div style="position:absolute;top:-120px;right:-80px;width:420px;height:420px;background:radial-gradient(circle,rgba(169,200,34,.18) 0%,transparent 70%);pointer-events:none;"></div>
+    <div style="position:absolute;bottom:-100px;left:-60px;width:320px;height:320px;background:radial-gradient(circle,rgba(49,183,188,.15) 0%,transparent 70%);pointer-events:none;"></div>
+
+    <!-- Top bar -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;position:relative;z-index:10;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:32px;height:32px;background:var(--grad);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <span style="font-size:11px;font-weight:700;color:white;letter-spacing:-.5px;">IEG</span>
+        </div>
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.5);">Initial Assessment</span>
+      </div>
+      <button class="icon-btn" onclick="toggleA11y()" aria-label="Accessibility settings" style="border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.6);">
+        <span class="material-symbols-outlined" style="font-size:22px;line-height:1;">settings_accessibility</span>
+      </button>
+    </div>
+
+    <!-- Hero content -->
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 2rem 10rem;position:relative;z-index:10;">
+      <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:rgba(255,255,255,.4);margin-bottom:1.25rem;">Inspire Education Group</p>
+      <h1 style="font-family:'Montserrat',sans-serif;font-size:clamp(2.8rem,8vw,5rem);font-weight:800;line-height:1.05;color:white;margin-bottom:.75rem;">
+        <span id="welcome-word" style="display:block;transition:opacity .5s ease;">Welcome</span>
+        <span style="display:block;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:italic;font-family:'Fraunces',serif;font-size:.72em;">Let's get started.</span>
+      </h1>
+      <p style="font-size:1rem;color:rgba(255,255,255,.55);max-width:340px;line-height:1.65;margin-bottom:2.5rem;">Complete your initial assessment at your own pace. All three sections can be done in any order.</p>
+
+      <!-- CTA -->
+      <button onclick="openLoginDrawer()" id="hero-cta"
+        style="display:inline-flex;align-items:center;gap:10px;padding:.9rem 2.25rem;background:var(--grad);color:white;font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;border:none;border-radius:50px;cursor:pointer;box-shadow:0 8px 32px rgba(49,183,188,.35);transition:transform .2s,box-shadow .2s;">
+        Get Started
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px;"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+      </button>
+
+      <!-- Section pills -->
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;margin-top:2rem;">
+        <span style="padding:.45rem 1rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:50px;font-size:.75rem;font-weight:600;color:rgba(255,255,255,.55);">📖 English Reading</span>
+        <span style="padding:.45rem 1rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:50px;font-size:.75rem;font-weight:600;color:rgba(255,255,255,.55);">✍️ English Writing</span>
+        <span style="padding:.45rem 1rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:50px;font-size:.75rem;font-weight:600;color:rgba(255,255,255,.55);">🔢 Mathematics</span>
+      </div>
+    </div>
+
+    <!-- Slide-up drawer -->
+    <div id="login-drawer"
+      style="position:fixed;bottom:0;left:50%;transform:translate(-50%,100%);z-index:200;
+             width:100%;max-width:560px;
+             background:var(--card-bg);border-radius:24px 24px 0 0;
+             box-shadow:0 -12px 48px rgba(0,0,0,.30);
+             transition:transform .45s cubic-bezier(.32,1,.32,1);
+             max-height:92vh;overflow-y:auto;">
+
+      <!-- Drag handle -->
+      <div style="display:flex;justify-content:center;padding:1rem 0 .25rem;">
+        <div style="width:40px;height:4px;background:var(--border);border-radius:2px;"></div>
+      </div>
+
+      <div style="padding:1.25rem 1.75rem 2.5rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+          <div>
+            <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--teal);margin-bottom:3px;">Step 1 of 3</p>
+            <h2 style="font-family:'Montserrat',sans-serif;font-size:1.35rem;font-weight:800;color:var(--text-primary);margin:0;">Your details</h2>
+          </div>
+          <button onclick="closeLoginDrawer()" style="background:var(--light-bg);border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px;"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+        </div>
+
+        <!-- Google SSO -->
+        <button class="btn-google" onclick="alert('Google SSO connects to Firebase Auth in production.\n\nPlease use the form below.')">
+          <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Continue with Google (IEG Account)
+        </button>
+        <div class="divider">or fill in your details</div>
+
+        <div class="field-row">
+          <div class="field"><label>First Name</label><input type="text" id="fn" placeholder="e.g. Jamie" autocomplete="given-name"></div>
+          <div class="field"><label>Surname</label><input type="text" id="sn" placeholder="e.g. Taylor" autocomplete="family-name"></div>
+        </div>
+        <div class="field"><label>Student ID Number</label><input type="text" id="sid" placeholder="e.g. 1234567" inputmode="numeric"></div>
+
+        <!-- Site selector -->
+        <div class="field">
+          <label>Campus</label>
+          <div style="display:flex;gap:10px;margin-top:4px;">
+            <button type="button" id="pill-ptbr" onclick="selectSite('Peterborough')"
+              style="flex:1;padding:.65rem 1rem;border-radius:50px;border:2px solid var(--border);
+                     background:var(--input-bg);font-family:'Montserrat',sans-serif;font-size:.85rem;
+                     font-weight:600;cursor:pointer;color:var(--text-primary);transition:all .2s;">
+              Peterborough
+            </button>
+            <button type="button" id="pill-stmfd" onclick="selectSite('Stamford')"
+              style="flex:1;padding:.65rem 1rem;border-radius:50px;border:2px solid var(--border);
+                     background:var(--input-bg);font-family:'Montserrat',sans-serif;font-size:.85rem;
+                     font-weight:600;cursor:pointer;color:var(--text-primary);transition:all .2s;">
+              Stamford
+            </button>
+          </div>
+          <input type="hidden" id="site" value="">
+        </div>
+
+        <!-- Vocational area — slides in after site selected -->
+        <div id="voc-wrap" style="overflow:hidden;max-height:0;opacity:0;transition:max-height .4s cubic-bezier(.4,0,.2,1),opacity .3s ease,margin .3s ease;margin-bottom:0;">
+          <div class="field" style="margin-top:.5rem;">
+            <label>Vocational Area</label>
+            <div style="position:relative;">
+              <select id="voc" style="appearance:none;-webkit-appearance:none;padding-right:2.5rem;">
+                <option value="">Select your vocational area…</option>
+              </select>
+              <span class="material-symbols-outlined" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--text-secondary);pointer-events:none;">arrow_drop_down_circle</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="login-err" style="display:none;color:var(--danger);font-size:13px;font-weight:700;margin-bottom:12px;padding:.6rem 1rem;background:rgba(215,9,41,.06);border-radius:8px;border:1px solid rgba(215,9,41,.15);"></div>
+
+        <button class="btn-grad btn-grad-wide" onclick="goToGrades()" style="margin-top:.5rem;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor;" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+          Continue
+        </button>
+
+        <p style="font-size:11px;color:var(--text-secondary);text-align:center;margin-top:14px;line-height:1.6;">Results are reviewed by your tutor before being shared with you.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GRADES — compact single card -->
+<div id="s-grades" class="screen">
+  <div class="topbar">
+    <div class="logo-wrap"><div class="logo-mark"><span>IEG</span></div><span class="logo-text">Initial Assessment</span></div>
+    <div class="topbar-r"><button class="icon-btn" onclick="toggleA11y()" aria-label="Accessibility settings"><span class="material-symbols-outlined" style="font-size:22px;line-height:1;">settings_accessibility</span></button></div>
+  </div>
+  <div class="content">
+    <div class="card card-md ai overlay-target">
+      <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:#1b1c1e;margin-bottom:8px;font-family:'Montserrat',sans-serif;">Step 2 of 3 — Prior Attainment</p>
+      <h2>Any previous grades?</h2>
+      <p class="sub" style="margin-bottom:1rem;">Optional — leave anything blank if unsure. Takes about 30 seconds.</p>
+      <p style="font-size:10px;font-weight:700;font-family:'Montserrat',sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#1b1c1e;margin-bottom:.6rem;">English</p>
+      <div class="grades-compact">
+        <div class="grade-pill">
+          <label>GCSE English Language</label>
+          <select id="g-enl"><option value="">Not known / N/A</option><option>Grade 9</option><option>Grade 8</option><option>Grade 7</option><option>Grade 6</option><option>Grade 5</option><option>Grade 4</option><option>Grade 3</option><option>Grade 2</option><option>Grade 1</option><option>Grade U</option><option>Not taken</option></select>
+        </div>
+        <div class="grade-pill">
+          <label>GCSE English Literature</label>
+          <select id="g-enlit"><option value="">Not known / N/A</option><option>Grade 9</option><option>Grade 8</option><option>Grade 7</option><option>Grade 6</option><option>Grade 5</option><option>Grade 4</option><option>Grade 3</option><option>Grade 2</option><option>Grade 1</option><option>Grade U</option><option>Not taken</option></select>
+        </div>
+        <div class="grade-pill">
+          <label>Functional Skills English</label>
+          <select id="g-fsen"><option value="">Not known / N/A</option><option>Level 2</option><option>Level 1</option><option>Entry 3</option><option>Entry 2</option><option>Entry 1</option><option>Not taken</option></select>
+        </div>
+      </div>
+      <p style="font-size:10px;font-weight:700;font-family:'Montserrat',sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#1b1c1e;margin-bottom:.6rem;">Mathematics</p>
+      <div class="grades-compact-row2">
+        <div class="grade-pill">
+          <label>GCSE Mathematics</label>
+          <select id="g-ma"><option value="">Not known / N/A</option><option>Grade 9</option><option>Grade 8</option><option>Grade 7</option><option>Grade 6</option><option>Grade 5</option><option>Grade 4</option><option>Grade 3</option><option>Grade 2</option><option>Grade 1</option><option>Grade U</option><option>Not taken</option></select>
+        </div>
+        <div class="grade-pill">
+          <label>Functional Skills Maths</label>
+          <select id="g-fsma"><option value="">Not known / N/A</option><option>Level 2</option><option>Level 1</option><option>Entry 3</option><option>Entry 2</option><option>Entry 1</option><option>Not taken</option></select>
+        </div>
+      </div>
+      <div style="background:#F5F5F4;border:1px solid var(--border);border-radius:10px;padding:.75rem 1rem;margin-bottom:1.25rem;font-size:.8rem;color:#1b1c1e;line-height:1.55;font-family:'Montserrat',sans-serif;">
+        <span style="font-weight:700;color:#1b1c1e;">Why do we ask?</span> These grades help set your starting level, but don't worry — the assessment adapts as you go and is not a test you can fail.
+      </div>
+      <div style="display:flex;gap:10px;justify-content:space-between;">
+        <button class="btn-ghost" onclick="showS('s-login')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:16px;height:16px;display:inline-block;vertical-align:middle;flex-shrink:0;fill:currentColor;" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg> Back</button>
+        <button class="btn-grad" onclick="goToModules()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:18px;height:18px;display:inline-block;vertical-align:middle;flex-shrink:0;fill:currentColor;" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg> Start Assessment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- MODULE SELECT -->
+<div id="s-modules" class="screen">
+  <div class="topbar">
+    <div class="logo-wrap"><div class="logo-mark"><span>IEG</span></div><span class="logo-text">Initial Assessment</span></div>
+    <div class="topbar-r">
+      <!-- Timer icon button + expandable pill -->
+      <button class="timer-icon-btn" id="timer-icon-btn-mod" onclick="toggleTimerPill('mod')" title="Show/hide timer" aria-label="Timer">
+        <span class="material-symbols-outlined" style="font-size:20px;line-height:1;" id="timer-icon-mod">timer</span>
+      </button>
+      <div class="timer-pill" id="timer-pill-mod">
+        <div class="timer-pill-inner">
+          <span class="timer-val" id="gt">00:00</span>
+          <button onclick="toggleTimerVis()" style="background:none;border:none;cursor:pointer;color:var(--text-secondary);display:flex;align-items:center;padding:0;" title="Hide timer value">
+            <span class="material-symbols-outlined" style="font-size:15px;line-height:1;" id="tv-icon">timer_off</span>
+          </button>
+        </div>
+      </div>
+      <button class="icon-btn" onclick="goHome()" title="Home" aria-label="Home"><span class="material-symbols-outlined" style="font-size:22px;line-height:1;">home</span></button>
+      <button class="icon-btn" onclick="toggleA11y()" aria-label="Accessibility settings"><span class="material-symbols-outlined" style="font-size:22px;line-height:1;">settings_accessibility</span></button>
+    </div>
+  </div>
+  <div class="content">
+    <div class="card card-md ai overlay-target">
+      <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:#1b1c1e;margin-bottom:8px;font-family:'Montserrat',sans-serif;">Step 3 of 3 — Your Assessment</p>
+      <h2 id="mod-h">Which section would you like to start with?</h2>
+      <div class="mod-msg" id="mod-msg">
+        <span class="material-symbols-outlined" id="mod-msg-icon" style="font-size:20px;line-height:1;color:#1b1c1e;vertical-align:middle;flex-shrink:0;" aria-hidden="true">hand_gesture</span>
+        <div class="mod-msg-txt" id="mod-msg-txt"></div>
+      </div>
+      <div class="module-grid">
+        <div class="mc" id="mc-reading" onclick="startMod('reading')">
+          <div class="done-badge"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:12px;height:12px;display:block;"><polyline points="3.5,10 8,15 16.5,5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="material-symbols-outlined mc-bg-icon" style="position:absolute;right:-10px;bottom:-10px;font-size:110px;opacity:.07;pointer-events:none;color:#1b1c1e;line-height:1;transition:opacity .25s,transform .25s;" aria-hidden="true">auto_stories</span>
+          <span class="material-symbols-outlined" style="font-size:28px;margin-bottom:.65rem;display:block;color:#1b1c1e;" aria-hidden="true">auto_stories</span>
+          <div class="mc-body">
+            <h3>English Reading</h3>
+            <p>Reading &amp; comprehension · 25–30 min</p>
+          </div>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="position:absolute;bottom:.9rem;right:.9rem;width:18px;height:18px;color:var(--border);transition:color .2s,transform .2s;" class="mc-arrow" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+        </div>
+        <div class="mc" id="mc-writing" onclick="startMod('writing')">
+          <div class="done-badge"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:12px;height:12px;display:block;"><polyline points="3.5,10 8,15 16.5,5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="material-symbols-outlined mc-bg-icon" style="position:absolute;right:-10px;bottom:-10px;font-size:110px;opacity:.07;pointer-events:none;color:#1b1c1e;line-height:1;transition:opacity .25s,transform .25s;" aria-hidden="true">edit_document</span>
+          <span class="material-symbols-outlined" style="font-size:28px;margin-bottom:.65rem;display:block;color:#1b1c1e;" aria-hidden="true">edit_document</span>
+          <div class="mc-body">
+            <h3>English Writing</h3>
+            <p>Extended writing task · 30–45 min</p>
+          </div>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="position:absolute;bottom:.9rem;right:.9rem;width:18px;height:18px;color:var(--border);transition:color .2s,transform .2s;" class="mc-arrow" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+        </div>
+        <div class="mc" id="mc-maths" onclick="startMod('maths')">
+          <div class="done-badge"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:12px;height:12px;display:block;"><polyline points="3.5,10 8,15 16.5,5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="material-symbols-outlined mc-bg-icon" style="position:absolute;right:-10px;bottom:-10px;font-size:110px;opacity:.07;pointer-events:none;color:#1b1c1e;line-height:1;transition:opacity .25s,transform .25s;" aria-hidden="true">function</span>
+          <span class="material-symbols-outlined" style="font-size:28px;margin-bottom:.65rem;display:block;color:#1b1c1e;" aria-hidden="true">function</span>
+          <div class="mc-body">
+            <h3>Mathematics</h3>
+            <p>Adaptive with calculator · 30–45 min</p>
+          </div>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="position:absolute;bottom:.9rem;right:.9rem;width:18px;height:18px;color:var(--border);transition:color .2s,transform .2s;" class="mc-arrow" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+        </div>
+      </div>
+      <div id="all-done-msg" style="display:none;background:rgba(118,184,55,.08);border:1px solid rgba(118,184,55,.25);border-radius:12px;padding:.9rem 1.1rem;margin-bottom:1rem;">
+        <p style="font-size:.875rem;font-weight:700;color:var(--success);">✓ All three sections complete — well done!</p>
+        <p style="font-size:.8rem;color:var(--text-secondary);margin-top:3px;">Click Submit below to send your results to your tutor.</p>
+      </div>
+      <button class="btn-grad btn-grad-wide" id="btn-submit" onclick="finishAll()" disabled>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:18px;height:18px;display:inline-block;vertical-align:middle;flex-shrink:0;fill:currentColor;" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg> Submit Assessment
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- READING -->
+<div id="s-reading" class="screen">
+  <div class="topbar">
+    <div class="logo-wrap"><div class="logo-mark"><span>IEG</span></div><span style="font-family:'Fraunces',serif;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--text-primary);">English <span class="grad-text">Reading</span></span></div>
+    <div class="topbar-r">
+      <button class="icon-btn" onclick="goHome()" title="Home" aria-label="Home"><span class="material-symbols-outlined" style="font-size:22px;line-height:1;">home</span></button>
+      <!-- Highlight toggle → inline pill -->
+      <button class="icon-btn" id="btn-hl-toggle" onclick="toggleHLPanel()" title="Highlight tools" aria-label="Highlight tools">
+        <span class="material-symbols-outlined" style="font-size:22px;line-height:1;" id="hl-icon">ink_highlighter</span>
+      </button>
+      <div class="hl-pill" id="hl-panel">
+        <div class="hl-pill-inner">
+          <button class="hl-btn" onclick="setHL('yellow')" title="Yellow" style="background:#FFE566;border:2.5px solid transparent;border-radius:50%;width:22px;height:22px;cursor:pointer;flex-shrink:0;" id="hl-yellow"></button>
+          <button class="hl-btn" onclick="setHL('cyan')" title="Blue" style="background:#93E4F0;border:2.5px solid transparent;border-radius:50%;width:22px;height:22px;cursor:pointer;flex-shrink:0;" id="hl-cyan"></button>
+          <button class="hl-btn" onclick="setHL('lime')" title="Green" style="background:#B5ECA0;border:2.5px solid transparent;border-radius:50%;width:22px;height:22px;cursor:pointer;flex-shrink:0;" id="hl-lime"></button>
+          <button class="hl-btn" onclick="setHL('pink')" title="Pink" style="background:#F9B8D0;border:2.5px solid transparent;border-radius:50%;width:22px;height:22px;cursor:pointer;flex-shrink:0;" id="hl-pink"></button>
+          <div style="width:1px;height:16px;background:var(--border);flex-shrink:0;"></div>
+          <button onclick="clearHLActive()" title="Clear highlight" style="background:transparent;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-weight:700;flex-shrink:0;" id="hl-clear">✕</button>
+        </div>
+      </div>
+      <!-- Split layout toggle -->
+      <button class="icon-btn" id="btn-r-split" onclick="toggleRSplit()" title="Toggle layout" aria-label="Toggle layout">
+        <span class="material-symbols-outlined" style="font-size:22px;line-height:1;" id="r-split-icon">split_scene_right</span>
+      </button>
+      <button class="timer-icon-btn" id="timer-icon-btn-r" onclick="toggleTimerPill('r')" title="Timer" aria-label="Timer">
+        <span class="material-symbols-outlined" style="font-size:20px;line-height:1;">timer</span>
+      </button>
+      <div class="timer-pill" id="timer-pill-r">
+        <div class="timer-pill-inner">
+          <span class="timer-val" id="rt">00:00</span>
+        </div>
+      </div>
+      <button class="icon-btn" onclick="toggleA11y()" aria-label="Accessibility settings"><span class="material-symbols-outlined" style="font-size:22px;line-height:1;">settings_accessibility</span></button>
+    </div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="r-prog" style="width:0%"></div></div>
+  <div class="prog-label" id="r-prog-lbl">Question 1 of 30</div>
+  <!-- READING LAYOUT — stacked by default, side-by-side when toggled -->
+  <div id="r-split" style="display:flex;flex-direction:row;flex:1;overflow:hidden;" class="is-split">
+    <!-- Text panel — full width stacked, left panel when split -->
+    <div id="r-texts" style="overflow-y:auto;padding:1.25rem 1.5rem;background:#EBEBEA;border-right:1px solid var(--border);width:50%;height:calc(100vh - 110px);">
+      <!-- Read aloud inserted per-text by loadReadingQ -->
+      <div id="r-text-a" class="r-text-panel overlay-target" style="display:none;"></div>
+      <div id="r-text-b" class="r-text-panel overlay-target" style="display:none;"></div>
+      <div id="r-text-c" class="r-text-panel overlay-target" style="display:none;"></div>
+      <div id="r-text-d" class="r-text-panel overlay-target" style="display:none;"></div>
+      <div id="r-text-e" class="r-text-panel overlay-target" style="display:none;"></div>
+      <div id="r-text-f" class="r-text-panel overlay-target" style="display:none;"></div>
+    </div>
+    <!-- Questions panel — full width stacked, right panel when split -->
+    <div id="r-qpanel" style="overflow-y:auto;padding:1.25rem 1.5rem;background:#EBEBEA;flex:1;height:calc(100vh - 110px);">
+      <div id="r-card" class="overlay-target"></div>
+      <div style="display:flex;gap:10px;justify-content:space-between;margin-top:1rem;padding-bottom:2rem;">
+        <button class="btn-ghost" onclick="backToMods()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:16px;height:16px;display:inline-block;vertical-align:middle;flex-shrink:0;fill:currentColor;" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg> Back</button>
+        <button class="btn-grad" id="btn-rn" onclick="handleRNext()" disabled>Next <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:16px;height:16px;display:inline-block;vertical-align:middle;flex-shrink:0;fill:currentColor;" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- WRITING -->
+<div id="s-writing" class="screen">
+  <div class="topbar">
+    <div class="logo-wrap"><div class="logo-mark"><span>IEG</span></div><span style="font-family:'Fraunces',serif;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--text-primary);">English <span class="grad-text">Writing</span></span></div>
+    <div class="topbar-r">
+      <button class="icon-btn" onclick="goHome()" title="Home" aria-label="Home"><span class="material-symbols-outlined" style="font-size:22px;line-height:1;">home</span></button>
+      <!-- Highlight toggle for writing -->
+      <button class="icon-btn" id="btn-hl-toggle-w" onclick="toggleHLPanel()" title="Highlight tools" aria-label="Highlight tools">
+        <span class="material-symbols-outlined" style="font-size:22px;line-height:1;" id="hl-icon-w">ink_highlighter</span>
+      </button>
+      <!-- Split toggle -->
+      <button class="icon-btn" id="btn-w-split" onclick="toggleWritingSplit()" title="Toggle layout" aria-label="Toggle layout">
+        <span class="material-symbols-outlined" style="font-size:22px;line-height:1;" id="w-split-icon">split_scene_right</span>
+      </button>
+      <div id="jcq-w" class="jcq-badge"><span class="material-symbols-outlined" style="font-size:18px;line-height:1;">photo_camera</span>Snapshot taken</div>
+      <button class="timer-icon-btn" id="timer-icon-btn-w" onclick="toggleTimerPill('w')" title="Timer" aria-label="Timer">
+        <span class="material-symbols-outlined" style="font-size:20px;line-height:1;">timer</span>
+      </button>
+      <div class="timer-pill" id="timer-pill-w">
+        <div class="timer-pill-inner">
+          <span class="timer-val" id="wt">00:00</span>
+        </div>
+      </div>
+      <button class="icon-btn" onclick="toggleA11y()" aria-label="Accessibility settings"><span class="material-symbols-outlined" style="font-size:22px;line-height:1;">settings_accessibility</span></button>
+    </div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" style="width:33%"></div></div>
+  <div class="prog-label">Writing Task — Free Response</div>
+
+  <!--
+    w-layout: flex container.
+    Default (stacked): flex-direction:column, both panels full-width stacked vertically.
+    Split: flex-direction:row, prompt left 45%, editor right 55%.
+  -->
+  <div id="w-layout" style="display:flex;flex-direction:row;flex:1;overflow:hidden;" class="is-split">
+
+    <!-- PROMPT PANEL -->
+    <div id="w-prompt-panel" style="overflow-y:auto;padding:1.5rem 1.5rem .75rem;background:#EBEBEA;border-right:1px solid var(--border);width:45%;height:calc(100vh - 110px);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;">
+        <p style="font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--text-primary);margin:0;">Writing Task</p>
+        <button class="icon-btn" id="btn-read-aloud-w" onclick="toggleReadAloud('writing')" title="Read task aloud" aria-label="Read task aloud" style="width:30px;height:30px;">
+          <span class="material-symbols-outlined" style="font-size:18px;line-height:1;">ear_sound</span>
+        </button>
+      </div>
+      <div id="w-prompt" class="writing-prompt-card overlay-target"></div>
+    </div>
+
+    <!-- EDITOR PANEL -->
+    <div id="w-editor-panel" style="overflow-y:auto;padding:.75rem 1.5rem 1.5rem;background:#EBEBEA;width:55%;height:calc(100vh - 110px);">
+      <div class="writing-outer">
+        <div class="writing-inner">
+          <div class="w-toolbar">
+            <button class="tb-btn" onclick="fmt('bold')" title="Bold"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;" aria-hidden="true"><path d="M15.6 10.79c.97-.67 1.65-1.77 1.65-2.79 0-2.26-1.75-4-4-4H7v14h7.04c2.09 0 3.71-1.7 3.71-3.79 0-1.52-.86-2.82-2.15-3.42zM10 6.5h3c.83 0 1.5.67 1.5 1.5S13.83 9.5 13 9.5h-3v-3zm3.5 9H10v-3h3.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5z"/></svg></button>
+            <button class="tb-btn" onclick="fmt('italic')" title="Italic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;" aria-hidden="true"><path d="M10 4v3h2.21l-3.42 8H6v3h8v-3h-2.21l3.42-8H18V4z"/></svg></button>
+            <button class="tb-btn" onclick="fmt('underline')" title="Underline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;" aria-hidden="true"><path d="M12 17c3.31 0 6-2.69 6-6V3h-2.5v8c0 1.93-1.57 3.5-3.5 3.5S8.5 12.93 8.5 11V3H6v8c0 3.31 2.69 6 6 6zm-7 2v2h14v-2H5z"/></svg></button>
+            <div class="tb-sep"></div>
+            <button class="tb-btn" onclick="fmt('insertUnorderedList')" title="Bullets"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;" aria-hidden="true"><path d="M4 10.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm0-6c-.83 0-1.5.67-1.5 1.5S3.17 7.5 4 7.5 5.5 6.83 5.5 6 4.83 4.5 4 4.5zm0 12c-.83 0-1.5.68-1.5 1.5s.68 1.5 1.5 1.5 1.5-.68 1.5-1.5-.67-1.5-1.5-1.5zM7 19h14v-2H7v2zm0-6h14v-2H7v2zm0-8v2h14V5H7z"/></svg></button>
+            <button class="tb-btn" onclick="fmt('insertOrderedList')" title="Numbered"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;" aria-hidden="true"><path d="M2 17h2v.5H3v1h1v.5H2v1h3v-4H2v1zm1-9h1V4H2v1h1v3zm-1 3h1.8L2 13.1v.9h3v-1H3.2L5 10.9V10H2v1zm5-6v2h14V5H7zm0 14h14v-2H7v2zm0-6h14v-2H7v2z"/></svg></button>
+            <div class="tb-sep"></div>
+            <button class="tb-btn" onclick="fmt('removeFormat')" title="Clear format"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;" aria-hidden="true"><path d="M3.27 5L2 6.27l6.97 6.97L6.5 19h3l1.57-3.66L16.73 21 18 19.73 3.27 5zM6 5v.18L8.82 8h2.4l-.72 1.68 2.1 2.1L14.21 8H20V5H6z"/></svg></button>
+          </div>
+          <div id="w-ed" contenteditable="true" class="w-area" oninput="onWInput()" onkeydown="handleTab(event)" style="outline:none;min-height:200px;"></div>
+        </div>
+      </div>
+      <div class="wc-row" style="margin-top:.5rem;">
+        <div class="wl-hint"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;" aria-hidden="true"><path d="M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2V7h-2v2z"/></svg><span id="wl-txt">Aim for 150–300 words</span></div>
+        <div class="word-count" id="wc">0 words</div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:space-between;margin-top:1rem;padding-bottom:.5rem;flex-wrap:wrap;align-items:center;">
+        <button class="btn-ghost" onclick="backToMods()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg> Back</button>
+        <button class="btn-grad" onclick="submitWriting()">Submit Writing <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- MATHS -->
+<div id="s-maths" class="screen">
+  <div class="topbar">
+    <div class="logo-wrap"><div class="logo-mark"><span>IEG</span></div><span style="font-family:'Fraunces',serif;font-size:15px;font-weight:600;letter-spacing:-.01em;"><span class="grad-text">Mathematics</span></span></div>
+    <div class="topbar-r">
+      <button class="timer-icon-btn" id="timer-icon-btn-m" onclick="toggleTimerPill('m')" title="Timer" aria-label="Timer">
+        <span class="material-symbols-outlined" style="font-size:20px;line-height:1;">timer</span>
+      </button>
+      <div class="timer-pill" id="timer-pill-m">
+        <div class="timer-pill-inner">
+          <span class="timer-val" id="mt">00:00</span>
+        </div>
+      </div>
+      <button class="icon-btn" onclick="goHome()" title="Home" aria-label="Home"><span class="material-symbols-outlined" style="font-size:22px;line-height:1;">home</span></button>
+      <button class="icon-btn" onclick="toggleA11y()" aria-label="Accessibility settings"><span class="material-symbols-outlined" style="font-size:22px;line-height:1;">settings_accessibility</span></button>
+    </div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="m-prog" style="width:0%"></div></div>
+  <div class="prog-label" id="m-prog-lbl">Question 1 — Mathematics</div>
+  <div class="content-top">
+    <div class="card card-lg ai" id="m-outer-card">
+      <div class="maths-row" id="maths-row">
+        <div class="maths-q-panel overlay-target" id="m-q-panel"></div>
+        <div class="maths-calc-panel" id="m-calc-panel">
+          <div class="calc-inline" id="ci">
+            <div class="ci-handle">
+              <span class="ci-label">Calculator</span>
+              <button class="ci-close" onclick="closeInlineCalc()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:18px;height:18px;display:inline-block;vertical-align:middle;flex-shrink:0;fill:currentColor;" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+            </div>
+            <div class="ci-display">
+              <div class="ci-hist" id="ci-hist"></div>
+              <div class="ci-screen" id="ci-screen">0</div>
+            </div>
+            <div class="ci-tape" id="ci-tape"></div>
+            <div class="ci-keys">
+              <button class="ck ck-f" onclick="cc('AC')">AC</button>
+              <button class="ck ck-f" onclick="cc('±')">±</button>
+              <button class="ck ck-f" onclick="cc('%')">%</button>
+              <button class="ck ck-o" onclick="cc('÷')">÷</button>
+              <button class="ck ck-n" onclick="cc('7')">7</button>
+              <button class="ck ck-n" onclick="cc('8')">8</button>
+              <button class="ck ck-n" onclick="cc('9')">9</button>
+              <button class="ck ck-o" onclick="cc('×')">×</button>
+              <button class="ck ck-n" onclick="cc('4')">4</button>
+              <button class="ck ck-n" onclick="cc('5')">5</button>
+              <button class="ck ck-n" onclick="cc('6')">6</button>
+              <button class="ck ck-o" onclick="cc('−')">−</button>
+              <button class="ck ck-n" onclick="cc('1')">1</button>
+              <button class="ck ck-n" onclick="cc('2')">2</button>
+              <button class="ck ck-n" onclick="cc('3')">3</button>
+              <button class="ck ck-o" onclick="cc('+')">+</button>
+              <button class="ck ck-n ck-s2" onclick="cc('0')">0</button>
+              <button class="ck ck-n" onclick="cc('.')">.</button>
+              <button class="ck ck-e" onclick="cc('=')">=</button>
+            </div>
+            <div class="ci-adv" id="ci-adv"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:1rem;width:100%;max-width:920px;">
+      <button class="btn-ghost" onclick="backToMods()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:16px;height:16px;display:inline-block;vertical-align:middle;flex-shrink:0;fill:currentColor;" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg> Back</button>
+      <button class="btn-grad" id="btn-mc" onclick="handleMNext()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:16px;height:16px;display:inline-block;vertical-align:middle;flex-shrink:0;fill:currentColor;" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Next <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;display:inline-block;vertical-align:middle;"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- MATHS UNDER CONSTRUCTION MODAL -->
+<div id="maths-modal" style="display:none;position:fixed;inset:0;background:rgba(28,33,38,.55);backdrop-filter:blur(4px);z-index:9999;align-items:center;justify-content:center;padding:1.5rem;">
+  <div style="background:var(--card-bg);border-radius:20px;padding:2rem 2rem 1.75rem;max-width:420px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.2);text-align:center;animation:popIn .25s cubic-bezier(.175,.885,.32,1.275);">
+    <span class="material-symbols-outlined" style="font-size:48px;color:var(--teal);margin-bottom:.75rem;display:block;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 48;">function</span>
+    <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:.5rem;">Mathematics — Coming Soon</h2>
+    <p style="font-size:.875rem;color:var(--text-secondary);line-height:1.65;margin-bottom:1.5rem;">The Mathematics assessment is still being built and will be available shortly. Please complete English Reading and English Writing in the meantime.</p>
+    <button class="btn-grad" onclick="document.getElementById('maths-modal').style.display='none'" style="width:100%;">
+      Got it — back to assessment
+    </button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="s-results" class="screen">
+  <div class="topbar"><div class="logo-wrap"><div class="logo-mark"><span>IEG</span></div><span class="logo-text">Initial Assessment</span></div></div>
+  <div class="content">
+    <div class="card card-sm ai overlay-target" style="text-align:center;">
+      <div class="locked-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:40px;height:40px;display:inline-block;vertical-align:middle;flex-shrink:0;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;fill:currentColor;" aria-hidden="true"><path d="M1.5 6.5C2.5 5.17 4.42 5 5.75 6L11 10.5 13.9 7.6l-.4-.3C11.83 5.72 12.27 3.2 14 2.27c1.5-.8 3.5-.27 4.23 1.23L20 2l.8 2.5L18 6c-.35-.15-.88-.25-1.25-.17-.75.17-1.25.87-1.12 1.62.05.32.23.57.47.72l1 .73-3.5 3.5L19 16.15c1.33 1.08 1.5 3 .42 4.33-1.08 1.33-3 1.5-4.33.42L2 10.34C1.17 9.67 1.17 7.67 1.5 6.5zM5 18.5c0 .83.67 1.5 1.5 1.5S8 19.33 8 18.5 7.33 17 6.5 17 5 17.67 5 18.5zm7 2c0 .55.45 1 1 1s1-.45 1-1-.45-1-1-1-1 .45-1 1zm5-2c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5S17 17.67 17 18.5z"/></svg></div>
+      <p class="eyebrow" style="text-align:center;">Assessment Complete</p>
+      <h2 style="text-align:center;margin-bottom:.5rem;">Well done, <span id="r-name">there</span>!</h2>
+      <p class="sub" style="text-align:center;">Your tutor will review your results and release your personalised feedback soon.</p>
+      <div style="text-align:left;margin-bottom:1.5rem;">
+        <div class="step-row"><div class="sn s-ok"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:13px;height:13px;display:inline-block;vertical-align:middle;flex-shrink:0;fill:currentColor;" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--success);">Complete</div><div style="font-size:.875rem;margin-top:2px;">English Reading</div></div></div>
+        <div class="step-row"><div class="sn s-ok"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:13px;height:13px;display:inline-block;vertical-align:middle;flex-shrink:0;fill:currentColor;" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--success);">Complete</div><div style="font-size:.875rem;margin-top:2px;">English Writing — AI marking in progress</div></div></div>
+        <div class="step-row"><div class="sn s-ok"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:13px;height:13px;display:inline-block;vertical-align:middle;flex-shrink:0;fill:currentColor;" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--success);">Complete</div><div style="font-size:.875rem;margin-top:2px;">Mathematics</div></div></div>
+        <div class="step-row"><div class="sn s-wait"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:13px;height:13px;display:inline-block;vertical-align:middle;flex-shrink:0;fill:currentColor;" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></div><div><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#7a5800;">Pending</div><div style="font-size:.875rem;margin-top:2px;">Tutor review &amp; feedback release</div></div></div>
+      </div>
+      <!-- JCQ EVIDENCE RECORD -->
+      <div id="jcq-summary" style="background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem;text-align:left;">
+        <p style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);margin-bottom:.5rem;">JCQ Evidence Record</p>
+        <div id="jcq-detail" style="font-size:.8rem;line-height:1.65;color:var(--text-secondary);"></div>
+      </div>
+      <div style="background:var(--light-bg);border:1.5px dashed var(--border);border-radius:14px;padding:.9rem 1.1rem;">
+        <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-secondary);margin-bottom:3px;">🔒 Results are locked</p>
+        <p style="font-size:.8rem;color:var(--text-secondary);line-height:1.5;">Feedback will only appear once your tutor has reviewed and approved it. You can close this window.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- A11Y MODAL -->
+<div class="a11y-bg" id="a11y-bg" onclick="closeA11yOnBg(event)">
+  <div class="a11y-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+      <div style="display:flex;align-items:center;gap:8px;"><span class="material-symbols-outlined" style="font-size:20px;line-height:1;color:var(--teal);vertical-align:middle;">settings_accessibility</span><span style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--text-secondary);">Accessibility</span></div>
+      <button onclick="closeA11y()" style="background:none;border:none;cursor:pointer;color:var(--text-secondary);display:flex;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;display:inline-block;vertical-align:middle;flex-shrink:0;" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    </div>
+    <div class="al">Text Colour Overlay</div>
+    <div class="sw-row">
+      <div class="sw on" style="background:transparent;border:1.5px dashed var(--border);" onclick="setOv('none',this)" title="None"></div>
+      <div class="sw" style="background:#FFF9C4;" onclick="setOv('rgba(255,240,100,.28)',this)" title="Cream"></div>
+      <div class="sw" style="background:#BBDEFB;" onclick="setOv('rgba(100,160,255,.2)',this)" title="Blue"></div>
+      <div class="sw" style="background:#C8E6C9;" onclick="setOv('rgba(80,180,80,.18)',this)" title="Green"></div>
+      <div class="sw" style="background:#F8BBD0;" onclick="setOv('rgba(240,80,120,.16)',this)" title="Rose"></div>
+      <div class="sw" style="background:#E1BEE7;" onclick="setOv('rgba(160,90,220,.16)',this)" title="Lavender"></div>
+      <div class="sw" style="background:#CFD8DC;" onclick="setOv('rgba(130,130,150,.18)',this)" title="Grey"></div>
+    </div>
+    <div class="al">Font Size</div>
+    <div class="btn-row">
+      <button class="sz on" style="font-size:13px;" onclick="setFS('normal',this)">A</button>
+      <button class="sz" style="font-size:15px;" onclick="setFS('large',this)">A</button>
+      <button class="sz" style="font-size:18px;" onclick="setFS('xlarge',this)">A</button>
+    </div>
+    <div class="tog-row"><span class="tog-lbl">OpenDyslexic Font</span><button class="tog" id="tog-dys" onclick="toggleDys()"></button></div>
+    <div class="tog-row"><span class="tog-lbl">Dark Mode</span><button class="tog" id="tog-dark" onclick="toggleDark()"></button></div>
+  </div>
+</div>
+
+<div class="load-bg" id="load-bg">
+  <div class="spin"></div>
+  <div class="load-txt" id="load-txt">Loading…</div>
+  <div class="dots"><span></span><span></span><span></span></div>
+  <p style="color:rgba(255,255,255,.4);font-size:12px;margin-top:4px;">This usually takes 5–10 seconds</p>
+</div>
+
+<script>
+// ═══════════════ QUESTION BANKS ═══════════════
+// Question types: mcq | short | written (GCSE-style extended response)
+// ═══════════════ REAL READING ASSESSMENT — 30 Questions, 33 Marks ═══════════════
+// Texts keyed by section ID — shown in left panel
+const READING_TEXTS = {
+  A: {
+    id: 'r-text-a',
+    label: 'Text A — Ready, Steady, Go!',
+    html: `<div class="r-source-label">Text A</div>
+<h4>Ready, Steady, Go!</h4>
+<p>Staying active doesn't have to cost a fortune. There are plenty of ways to keep fit for free. Walking, jogging and running are all free activities you can do in your local park or around your neighbourhood. Cycling to work or college instead of taking the bus saves money and keeps you fit at the same time.</p>
+<p>If you travel by bus, try getting off one stop early and walking the rest of the way. Small changes like these can make a big difference to your overall health. Even taking the stairs instead of the lift is a great start.</p>
+<p>Before any exercise, always remember to <strong>warm up</strong> properly to prepare your muscles. After you finish, take time to <strong>cool down</strong> to help your body recover and reduce the risk of injury.</p>`
+  },
+  B: {
+    id: 'r-text-b',
+    label: 'Text B — Treasure Hunt',
+    html: `<div class="r-source-label">Text B</div>
+<h4>Create Your Own Treasure Hunt</h4>
+<p>A treasure chest filled with chocolate may be a fun find for most kids, but don't think the fun is just for kids — there are lots of great adult treasure hunts too. It doesn't matter about age; you can use <strong>picture clues</strong> and <strong>word scrambles</strong> so everyone can enjoy hours of pleasure on a treasure hunt.</p>
+<p>Here are some simple steps to help you create your own treasure hunt for the young or young at heart.</p>`
+  },
+  C: {
+    id: 'r-text-c',
+    label: 'Sources A & B — Exercise',
+    html: `<div class="r-source-label">Source A</div>
+<p>Getting fit is one of the best things you can do for your health. It won't be easy — there will be days when you don't feel like getting out of bed. But research shows that regular exercise reduces the risk of heart disease, type 2 diabetes and depression. Recovery time is just as important as the workout itself; your muscles grow stronger during rest, not during training.</p>
+<div class="r-source-label" style="margin-top:1.25rem;">Source B</div>
+<h4>Your 5-Step Guide to Getting Fit</h4>
+<ol style="padding-left:1.2rem;margin-top:.5rem;line-height:2;">
+  <li>Set a realistic goal</li>
+  <li>Start slow and build up gradually</li>
+  <li>Mix cardio with strength training</li>
+  <li>Stay hydrated</li>
+  <li>Rest and recover properly</li>
+</ol>
+<p style="margin-top:.75rem;">Experts recommend at least 150 minutes of moderate exercise per week. Whether you prefer cycling, swimming or yoga, the key is to find something you enjoy and stick to it. Remember: rest days count too.</p>`
+  },
+  D: {
+    id: 'r-text-d',
+    label: 'Section 4 — Mexico Emails',
+    html: `<div class="r-source-label">Email from Frances</div>
+<p>Hi! I've just got back from Mexico and I had a fantastic time. I spent most of it in the cities — Mexico City, Oaxaca and Guadalajara — exploring the museums and street food scene. The culture is incredible. I'd recommend going in the spring; the summer heat can be overwhelming. I came away feeling like I hadn't had enough time to see everything. Would definitely go back!</p>
+<div class="r-source-label" style="margin-top:1.25rem;">Email from Naomi</div>
+<p>Mexico was breathtaking — especially the countryside. The scenery was gorgeous but the heat was truly <em>unbearable</em> by midday. I spent time in small villages and rural areas rather than cities. The people I met were incredibly warm and welcoming. My only complaint is that some of the rural roads were in poor condition. Overall though, Frances enjoyed her trip less than I did — I fell completely in love with the country.</p>`
+  },
+  E: {
+    id: 'r-text-e',
+    label: 'Section 5 — Language Features & More',
+    html: `<div class="r-source-label">Section 5 — Language Features</div>
+<p>Read these sentences and answer the questions that follow.</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">"Sandra flew like a falcon through the forest."</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">"I listen to my music morning, noon and night."</p>
+<div class="r-source-label" style="margin-top:1rem;">Section 5 — Fact &amp; Opinion / Formal &amp; Informal</div>
+<p style="font-size:.85rem;color:var(--text-secondary);">Read the following statements carefully when answering the fact, opinion and formal/informal questions.</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">"You are the worst person in the world."</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">"I prefer coffee to tea."</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">"Liverpool will win the Premier League this year."</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">"There has not been enough hot weather this summer."</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">"The stadium was over capacity last night."</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">"Yogurt is a type of dairy product."</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">"Russia is the largest country in the world."</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">"You should get a haircut soon."</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">"I would like to apologise for my behaviour."</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">"I will discover the truth."</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">"I'm not putting up with this."</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">"He looks so cool in that outfit."</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">"The number of students increases every year."</p>`
+  },
+  F: {
+    id: 'r-text-f',
+    label: 'Section 6 — Vocabulary',
+    html: `<div class="r-source-label">Section 6 — Vocabulary</div>
+<p style="font-size:.85rem;color:var(--text-secondary);margin-bottom:.75rem;">For each sentence, find a word or phrase with the <strong>same meaning</strong> as the bold word.</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">When match day came, the weather was <strong>abominable</strong>.</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;"><strong>Furthermore</strong>, she is the best player in the team.</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">On the other side of the wall, I could hear <strong>murmuring</strong>.</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">It is <strong>approximately</strong> 900 metres from the sea.</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">Her work at the Centre was <strong>voluntary</strong>.</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">Alex <strong>frequently</strong> flew to New York.</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">She has <strong>analysed</strong> all the information.</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">Ahmed <strong>volunteered</strong> a suggestion.</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">A <strong>hygienic</strong> environment is essential.</p>
+<p style="font-style:italic;background:var(--light-bg);padding:.6rem 1rem;border-radius:8px;margin:.5rem 0;">Organise your work <strong>chronologically</strong>, please.</p>`
+  }
+};
+
+// Sequential 30-question bank — real IEG assessment
+// Each question: {q, t, o, c, a, marks, section, textId, sectionLabel}
+// t: mcq | short | multi
+// c: correct option index (0-based) for mcq
+// a: accepted answers string for short/multi
+const READING_QS = [
+  // SECTION 1 — Text A (Q1–6)
+  {n:1, textId:'A', sectionLabel:'Section 1 — Finding Information', t:'short', q:'What should people remember to do <strong>(a)</strong> before an activity?', a:'warm up', marks:1},
+  {n:2, textId:'A', sectionLabel:'Section 1 — Finding Information', t:'short', q:'What should people remember to do <strong>(b)</strong> after an activity?', a:'cool down', marks:1},
+  {n:3, textId:'A', sectionLabel:'Section 1 — Finding Information', t:'mcq', q:'What is Text A about?', o:['Eating well','Going out','Getting fit','Having fun'], c:2, marks:1},
+  {n:4, textId:'A', sectionLabel:'Section 1 — Finding Information', t:'short', q:'What should people who travel by bus do?', a:'get off one stop early / walk the rest of the way', marks:1},
+  {n:5, textId:'A', sectionLabel:'Section 1 — Finding Information', t:'short', q:'Name <strong>one</strong> activity that Text A says is free.', a:'walking|jogging|running|cycling', marks:1},
+  {n:6, textId:'A', sectionLabel:'Section 1 — Finding Information', t:'mcq', q:'What is one thing the text says you can do to keep fit?', o:['Not spend any money','Use the bus','Use the lift','Cycle'], c:3, marks:1},
+  // Q7 — needs heading question
+  {n:7, textId:'A', sectionLabel:'Section 1 — Organisational Features', t:'short', q:'What is the name of the organisational feature used at the top of the text that says "Ready, steady, go!"?', a:'heading|title|heading / title', marks:1},
+  // SECTION 2 — Text B (Q7–8, actually Q8 in paper but we continue numbering)
+  {n:8, textId:'B', sectionLabel:'Section 2 — Text B', t:'short', q:'From Text B, explain in your own words what the phrase <strong>"young at heart"</strong> means.', a:'not feeling your age|youthful mindset|immature|thinking/acting like younger people', marks:1},
+  {n:9, textId:'B', sectionLabel:'Section 2 — Text B', t:'multi', q:'Name the <strong>two</strong> types of clues mentioned in Text B.', a:'picture clues|word scrambles', marks:2},
+  // SECTION 3 — Sources A & B (Q9–12 in paper)
+  {n:10, textId:'C', sectionLabel:'Section 3 — Comparing Texts', t:'mcq', q:'Which source(s) believe that recovery time is an important part of exercise?', o:['Source A only','Source B only','Both','Neither'], c:0, marks:1},
+  {n:11, textId:'C', sectionLabel:'Section 3 — Style of Text', t:'mcq', q:'Which word best describes the <strong>style</strong> of Source B?', o:['Advisory','Critical','Optimistic','Friendly'], c:0, marks:1},
+  {n:12, textId:'C', sectionLabel:'Section 3 — Inference', t:'mcq', q:'What does the phrase "It won\'t be easy" from Source A imply?', o:['Exercise is hard work.','Exercise produces adrenaline.','Exercise can do more harm than good.','Exercise is enjoyable.'], c:0, marks:1},
+  {n:13, textId:'C', sectionLabel:'Section 3 — Organisational Features', t:'mcq', q:'Which organisational feature is <strong>not</strong> used to make Source B easier to follow?', o:['A heading','A footnote','A numbered list','Bullet points'], c:1, marks:1},
+  // SECTION 4 — Mexico emails (Q13–15 in paper)
+  {n:14, textId:'D', sectionLabel:'Section 4 — Inference', t:'mcq', q:'Which statement below is true?', o:['Naomi disliked the people she met in Mexico.','Frances mostly visited cities.','Frances thinks the best time to visit Mexico is in the summer.','Frances enjoyed her trip more than Naomi.'], c:1, marks:1},
+  {n:15, textId:'D', sectionLabel:'Section 4 — Inference', t:'mcq', q:'Which option best describes what Naomi thought about the Mexican countryside?', o:['It was attractive but underwhelming.','It was entertaining but empty.','It was gorgeous but overpopulated.','It was unsightly and abandoned.'], c:0, marks:1},
+  {n:16, textId:'D', sectionLabel:'Section 4 — Vocabulary', t:'mcq', q:'Naomi\'s email says she found the heat in Mexico "unbearable". What does the word <strong>unbearable</strong> mean?', o:['Agreeable','Intolerable','Variable','Constant'], c:1, marks:1},
+  // SECTION 5 — Language features (Q16–19 in paper)
+  {n:17, textId:'E', sectionLabel:'Section 5 — Language Features', t:'short', q:'What <strong>language feature</strong> is used in the sentence: "Sandra flew like a falcon through the forest."', a:'simile|alliteration', marks:1},
+  {n:18, textId:'E', sectionLabel:'Section 5 — Language Features', t:'mcq', q:'Which sentence below is an example of the <strong>rule of three</strong>?', o:['My nephew is a cuddly little bear.','I could sleep forever.','There are so many different choices you could make.','I listen to my music morning, noon and night.'], c:3, marks:1},
+  {n:19, textId:'E', sectionLabel:'Section 5 — Fact & Opinion', t:'mcq', q:'Which <strong>one</strong> of these statements is a fact?', o:['You are the worst person in the world.','I prefer coffee to tea.','Liverpool will win the Premier League this year.','There has not been enough hot weather this summer.'], c:0, marks:1},
+  {n:20, textId:'E', sectionLabel:'Section 5 — Fact & Opinion', t:'mcq', q:'Which <strong>one</strong> of these statements is an opinion?', o:['The stadium was over capacity last night.','Yogurt is a type of dairy product.','Russia is the largest country in the world.','You should get a haircut soon.'], c:3, marks:1},
+  // SECTION 5b — Formal/informal (Q20 in paper = 2 marks)
+  {n:21, textId:'E', sectionLabel:'Section 5 — Formal & Informal Language', t:'multi2', q:'Which <strong>two</strong> of these statements are an example of informal language?<br><br>A. I would like to apologise for my behaviour.<br>B. I will discover the truth.<br>C. I\'m not putting up with this.<br>D. He looks so cool in that outfit.<br>E. The number of students increases every year.', a:'C|D', marks:2},
+  // SECTION 6 — Vocabulary MCQ (Q21–25 in paper)
+  {n:22, textId:'F', sectionLabel:'Section 6 — Vocabulary', t:'mcq', q:'When match day came, the weather was <strong>abominable</strong>. Which word means almost the same?', o:['Bearable','Beautiful','Dreadful','Unusual'], c:2, marks:1},
+  {n:23, textId:'F', sectionLabel:'Section 6 — Vocabulary', t:'mcq', q:'<strong>Furthermore</strong>, she is the best player in the team. Which word means almost the same?', o:['Also','Currently','Extraordinarily','However'], c:0, marks:1},
+  {n:24, textId:'F', sectionLabel:'Section 6 — Vocabulary', t:'mcq', q:'On the other side of the wall, I could hear <strong>murmuring</strong>. Which means almost the same?', o:['Sharpening a knife','Singing out of tune','Speaking very softly','Walking up and down'], c:2, marks:1},
+  {n:25, textId:'F', sectionLabel:'Section 6 — Vocabulary', t:'mcq', q:'It is <strong>approximately</strong> 900 metres from the sea. Which word means almost the same?', o:['Exactly','Inconveniently','Nearly','Roughly'], c:3, marks:1},
+  {n:26, textId:'F', sectionLabel:'Section 6 — Vocabulary', t:'mcq', q:'Her work at the Centre was <strong>voluntary</strong>. Which word means almost the same?', o:['Contractual','Unpaid','Part-time','Temporary'], c:1, marks:1},
+  // SECTION 6b — Open vocabulary (Q26–30 in paper)
+  {n:27, textId:'F', sectionLabel:'Section 6 — Vocabulary', t:'short', q:'Alex <strong>frequently</strong> flew to New York. Give one word or phrase to replace the word in bold that keeps the meaning of the sentence the same.', a:'often|regularly|periodically|frequently', marks:1},
+  {n:28, textId:'F', sectionLabel:'Section 6 — Vocabulary', t:'short', q:'She has <strong>analysed</strong> all the information. Give one word or phrase to replace the word in bold.', a:'examined|considered|studied|looked at', marks:1},
+  {n:29, textId:'F', sectionLabel:'Section 6 — Vocabulary', t:'short', q:'Ahmed <strong>volunteered</strong> a suggestion. Give one word or phrase to replace the word in bold.', a:'offered|gave|proposed|presented', marks:1},
+  {n:30, textId:'F', sectionLabel:'Section 6 — Vocabulary', t:'short', q:'A <strong>hygienic</strong> environment is essential. Give one word or phrase to replace the word in bold.', a:'clean|sterile|disinfected|sanitary', marks:1},
+  {n:31, textId:'F', sectionLabel:'Section 6 — Vocabulary', t:'short', q:'Organise your work <strong>chronologically</strong>, please. Give one word or phrase to replace the word in bold.', a:'in time order|in date order|in the order it happened|in sequence', marks:1}
+];
+
+// Score tracking for real assessment
+let rScores = []; // array of {n, correct, marks, response}
+let rQIdx = 0;    // current question index (0-based)
+let rTotalMarks = 0;
+let rMaxMarks = 33;
+
+
+
+// ═══════════════ IEG REAL MATHS ASSESSMENT ═══════════════
+// Adaptive engine: Entry → L1 → L2, sequential per-level
+// Each question tagged with section_id and criterion for modular scoring
+
+const IEG_MQ = 
+{
+  "Entry": [
+    {
+      "t": "short",
+      "q": "Order these numbers from <strong>smallest to biggest</strong>:<br>72 &nbsp; 34 &nbsp; 17 &nbsp; 21 &nbsp; 101 &nbsp; 68 &nbsp; 146",
+      "a": "17, 21, 34, 68, 72, 101, 146",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "E3.1",
+      "inputType": "order7",
+      "orderNumbers": [
+        "72",
+        "34",
+        "17",
+        "21",
+        "101",
+        "68",
+        "146"
+      ]
+    },
+    {
+      "t": "short",
+      "q": "<strong>(a)</strong> 145 + 35 =",
+      "a": "180",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "E2.2",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "<strong>(b)</strong> 93 − 28 =",
+      "a": "65",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "E2.2",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "76 ÷ 4 =",
+      "a": "19",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "E3.2",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "13 × 8 =",
+      "a": "104",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "E3.2",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Round to the <strong>nearest 10</strong>: 37 → ___, 141 → ___, 15 → ___<br>",
+      "a": "40, 140, 20|40,140,20",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "E3.3",
+      "inputType": "boxes3",
+      "boxLabels": [
+        "37 →",
+        "141 →",
+        "15 →"
+      ]
+    },
+    {
+      "t": "short",
+      "q": "Complete the sequence: 12 &nbsp; 18 &nbsp; 24 &nbsp; 30 &nbsp; ___ &nbsp; ___<br>",
+      "a": "36, 42|36,42",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "E3.5",
+      "inputType": "boxes2"
+    },
+    {
+      "t": "short",
+      "q": "Work out <strong>one quarter</strong> of £20.",
+      "a": "5|£5",
+      "marks": 2,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "E3.6",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "Which decimal has the <strong>largest</strong> value?",
+      "o": [
+        "2.06",
+        "2.4",
+        "2.18",
+        "0.29"
+      ],
+      "c": 1,
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "E3.4",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "A sequence goes up by <strong>0.2</strong> each time. Fill in the missing number:<br>1.12 &nbsp; _____ &nbsp; 1.52 &nbsp; 1.72",
+      "a": "1.32",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "E3.4",
+      "inputType": "boxes1"
+    },
+    {
+      "t": "short",
+      "q": "Work out the <strong>total</strong> cost of a hat (£22) and sun cream (£5.60). Use correct money format.",
+      "a": "£27.60|27.60",
+      "marks": 2,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "E2.7",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "What is £9.26 to the <strong>nearest whole pound</strong>?",
+      "a": "£9|9",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "E3.3",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "Which time is between <strong>four o'clock and five o'clock in the evening</strong>?",
+      "o": [
+        "16:45",
+        "04:30",
+        "17:15",
+        "14:50"
+      ],
+      "c": 0,
+      "marks": 1,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "E3.17",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "A clock in the afternoon shows the hands pointing to give <strong>ten minutes past three</strong>. What is the 24-hour time?",
+      "o": [
+        "15:10",
+        "3:10",
+        "14:10",
+        "3:02"
+      ],
+      "c": 0,
+      "marks": 2,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "E3.17",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "A thermometer scale (0–20°C) shows the mercury just below the 10°C mark, at approximately 8°C. What is the temperature?",
+      "o": [
+        "8°C",
+        "5°C",
+        "12°C",
+        "3°C"
+      ],
+      "c": 0,
+      "marks": 1,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "E3.18",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "Joe's shelf is <strong>1 metre</strong> long. One box is 70cm, another is 40cm. Can he fit both?",
+      "o": [
+        "No — 70 + 40 = 110cm which is more than 100cm",
+        "Yes — they fit exactly",
+        "Yes — with 10cm to spare",
+        "No — 70cm alone is too long"
+      ],
+      "c": 0,
+      "marks": 2,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "E3.11",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "Which is the <strong>lightest</strong> weight?",
+      "o": [
+        "1.9kg",
+        "100g",
+        "2kg",
+        "0.5kg"
+      ],
+      "c": 1,
+      "marks": 1,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "E3.13",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "How many <strong>millilitres</strong> are in 3 litres?",
+      "a": "3000|3000ml",
+      "marks": 1,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "E3.12",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "A square-based pyramid has:",
+      "o": [
+        "8 edges, 5 vertices, 5 faces",
+        "12 edges, 8 vertices, 6 faces",
+        "3 edges, 3 vertices, 3 faces",
+        "5 edges, 8 vertices, 4 faces"
+      ],
+      "c": 0,
+      "marks": 1,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "E3.16",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "An upright arrow turns clockwise and ends up facing right. What turn is this?",
+      "o": [
+        "One quarter turn",
+        "One half turn",
+        "Three quarter turn",
+        "One full turn"
+      ],
+      "c": 0,
+      "marks": 1,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "E3.20",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "In a fruit pie survey of 16 people: cherry=4, blackberry=4. How many voted for <strong>apple</strong>?",
+      "a": "8",
+      "marks": 1,
+      "section_id": 5,
+      "section": "Statistics and Probability",
+      "criterion": "E3.21",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "A line graph shows January=190 books, February=150 books published. What is the <strong>total</strong> for both months?",
+      "a": "340",
+      "marks": 3,
+      "section_id": 5,
+      "section": "Statistics and Probability",
+      "criterion": "E3.22",
+      "inputType": "single"
+    }
+  ],
+  "L1": [
+    {
+      "t": "short",
+      "q": "Write \"two hundred thousand, seven hundred and nine\" as a number.",
+      "a": "200709",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.1",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "Arrange from <strong>smallest to largest</strong>: −13 &nbsp; 4 &nbsp; 1 &nbsp; −8 &nbsp; 9 &nbsp; −3",
+      "o": [
+        "−13, −8, −3, 1, 4, 9",
+        "−8, −13, −3, 1, 4, 9",
+        "1, 4, 9, −3, −8, −13",
+        "9, 4, 1, −3, −8, −13"
+      ],
+      "c": 0,
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.2",
+      "inputType": "order6",
+      "orderNumbers": [
+        "13",
+        "4",
+        "1",
+        "8",
+        "9",
+        "3"
+      ]
+    },
+    {
+      "t": "short",
+      "q": "<strong>(a)</strong> 3.4 × 100 =",
+      "a": "340",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.4",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "<strong>(b)</strong> 14200 ÷ 10 =",
+      "a": "1420",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.4",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "36 × 8 = 288. Which <strong>reverse calculation</strong> checks this is correct?",
+      "o": [
+        "288 ÷ 8 = 36",
+        "288 − 36 = 8",
+        "36 + 8 = 288",
+        "288 × 36 = 8"
+      ],
+      "c": 0,
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.3",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Formula: <em>Number of calculators → ×5 → +15 → Cost (£)</em><br>Work out the cost of ordering <strong>20</strong> calculators.",
+      "a": "£115|115",
+      "marks": 2,
+      "section_id": 2,
+      "section": "Algebra",
+      "criterion": "L1.5",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Calculate 5²",
+      "a": "25",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.6",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "12 − 2 × 5 =",
+      "a": "2",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.7",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "Order from <strong>smallest</strong>: 2/3 &nbsp;&nbsp; 1/2 &nbsp;&nbsp; 1⅓ &nbsp;&nbsp; 2/10",
+      "o": [
+        "2/10, 1/2, 2/3, 1⅓",
+        "1/2, 2/10, 2/3, 1⅓",
+        "2/3, 1/2, 2/10, 1⅓",
+        "1⅓, 2/3, 1/2, 2/10"
+      ],
+      "c": 0,
+      "marks": 2,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.8",
+      "inputType": "order7",
+      "orderNumbers": [
+        "2",
+        "3",
+        "1",
+        "2",
+        "1",
+        "2",
+        "10"
+      ]
+    },
+    {
+      "t": "short",
+      "q": "Find <strong>2/5</strong> of 115.",
+      "a": "46",
+      "marks": 2,
+      "section_id": 3,
+      "section": "Ratio, Proportion and Rates",
+      "criterion": "L1.17",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "Put these decimals in order, starting with the <strong>largest</strong>:<br>2.73 &nbsp; 1.95 &nbsp; 2.8 &nbsp; 2.08 &nbsp; 0.819",
+      "o": [
+        "2.8, 2.73, 2.08, 1.95, 0.819",
+        "2.73, 2.8, 2.08, 1.95, 0.819",
+        "2.8, 2.73, 1.95, 2.08, 0.819",
+        "0.819, 1.95, 2.08, 2.73, 2.8"
+      ],
+      "c": 0,
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.9",
+      "inputType": "order5",
+      "orderNumbers": [
+        "2.73",
+        "1.95",
+        "2.8",
+        "2.08",
+        "0.819"
+      ]
+    },
+    {
+      "t": "short",
+      "q": "<strong>(a)</strong> 1.12 + 13.5 =",
+      "a": "14.62",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.10",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "<strong>(b)</strong> 5.1 × 1.2 =",
+      "a": "6.12",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.11",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "<strong>(a)</strong> Round £16.79 to the nearest <strong>whole pound</strong>.",
+      "a": "£17|17",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.12",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "<strong>(b)</strong> Round 2.219 to <strong>two decimal places</strong>.",
+      "a": "2.22",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.13",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Write \"sixty five percent\" in figures and symbols.",
+      "a": "65%",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.14",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Work out <strong>5%</strong> of £80.",
+      "a": "£4|4",
+      "marks": 2,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.15",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "<strong>Increase</strong> £80 by <strong>15%</strong>.",
+      "a": "£92|92",
+      "marks": 2,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.16",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "Use <strong>estimation</strong> to find an approximate answer to 11.98 ÷ 4.2.",
+      "o": [
+        "3",
+        "4",
+        "6",
+        "2"
+      ],
+      "c": 0,
+      "marks": 2,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.7",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "Which is worth the <strong>most</strong>?",
+      "o": [
+        "16%",
+        "2/10 (= 0.2)",
+        "0.09",
+        "They are equal"
+      ],
+      "c": 0,
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.8",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Callum and Julia share £35 in the ratio <strong>1 : 6</strong>. How much will Julia get?",
+      "a": "£30|30",
+      "marks": 2,
+      "section_id": 3,
+      "section": "Ratio, Proportion and Rates",
+      "criterion": "L1.17",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "A pancake recipe uses 200ml of milk for <strong>10 people</strong>. How much milk for <strong>15 people</strong>?",
+      "a": "300|300ml",
+      "marks": 3,
+      "section_id": 3,
+      "section": "Ratio, Proportion and Rates",
+      "criterion": "L1.17",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Work out the <strong>simple interest</strong> earned on £1,000 over 3 years at 10%.",
+      "a": "£300|300",
+      "marks": 2,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.16",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "A jacket costs £60 with a <strong>20% discount</strong>. What is the price after the discount?",
+      "a": "£48|48",
+      "marks": 3,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L1.15",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Change 6.5m into <strong>centimetres</strong>.",
+      "a": "650|650cm",
+      "marks": 1,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "L1.21",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "A train leaves at 13:45. It takes 45 min to stop 1, 20 min to stop 2, then 30 min to the last stop. What time does it arrive?",
+      "a": "15:20",
+      "marks": 3,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "L1.23",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "On a map, 1 square = 10m. The bank and shop are 9 squares apart. What is the actual distance?",
+      "a": "90|90m",
+      "marks": 2,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "L1.25",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "An L-shape has width=10cm, height=9cm, with a 2cm notch 3cm deep cut from top-right. What is the <strong>perimeter</strong>?",
+      "a": "38|38cm",
+      "marks": 3,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "L1.20",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Work out the <strong>area</strong> of a yellow rectangle: 12cm wide, 5cm tall.",
+      "a": "60|60cm²",
+      "marks": 2,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "L1.19",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "What is the <strong>volume</strong> of a cuboid: 10cm × 5cm × 2cm?",
+      "a": "100|100cm³",
+      "marks": 2,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "L1.22",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Find the <strong>mean</strong> of: 14, 11, 8, 9, 8, 10.",
+      "a": "10",
+      "marks": 2,
+      "section_id": 5,
+      "section": "Statistics and Probability",
+      "criterion": "L1.28",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Find the <strong>range</strong> of temperatures: 27, 23, 21, 21, 18, 19, 24 (all °C).",
+      "a": "9|9°C",
+      "marks": 2,
+      "section_id": 5,
+      "section": "Statistics and Probability",
+      "criterion": "L1.29",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "Where on a 0–1 probability scale would you place the chance of flipping 10 coins and getting <strong>no heads</strong>?",
+      "o": [
+        "Very close to 0 (near impossible)",
+        "Around 0.5 (even chance)",
+        "Close to 1 (very likely)",
+        "Exactly at 0"
+      ],
+      "c": 0,
+      "marks": 1,
+      "section_id": 5,
+      "section": "Statistics and Probability",
+      "criterion": "L1.30",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "A bag has 8 apple, 3 lemon, 2 banana sweets. What is the probability of choosing an <strong>apple</strong> sweet? (Give as a fraction)",
+      "a": "8/13",
+      "marks": 2,
+      "section_id": 5,
+      "section": "Statistics and Probability",
+      "criterion": "L1.31",
+      "inputType": "single"
+    }
+  ],
+  "L2": [
+    {
+      "t": "short",
+      "q": "Write \"ten million, fourteen thousand and ninety five\" as a number.",
+      "a": "10014095",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L2.1",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "<strong>(a)</strong> 54 × 28 =",
+      "a": "1512",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L2.2",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "<strong>(b)</strong> 1719 ÷ 6 =",
+      "a": "286.5|286 r3",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L2.2",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Work out the value of <strong>y</strong> when a=6 and b=5:<br><em>y = 3a + b</em>",
+      "a": "23",
+      "marks": 2,
+      "section_id": 2,
+      "section": "Algebra",
+      "criterion": "L2.3",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "Convert <strong>2/5</strong> into a percentage or decimal.",
+      "o": [
+        "40% or 0.4",
+        "25% or 0.25",
+        "20% or 0.2",
+        "50% or 0.5"
+      ],
+      "c": 0,
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L2.4",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Calculate <strong>6%</strong> of £300.",
+      "a": "£18|18",
+      "marks": 2,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L2.5",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Meher had 50 calculators. She increased to 75. Work out the <strong>percentage increase</strong>.",
+      "a": "50%|50",
+      "marks": 2,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L2.6",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "<strong>2/3 + 9/12</strong> = (give as a fraction or mixed number)",
+      "a": "17/12|1 5/12",
+      "marks": 2,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L2.7",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Ashley has 80 cards and throws away 12. Express the <strong>remaining cards as a fraction</strong> of the original in its simplest form.",
+      "a": "17/20",
+      "marks": 2,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L2.8",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "Order from <strong>smallest</strong>: 0.06 &nbsp; 0.21 &nbsp; 0.01 &nbsp; 0.308 &nbsp; 0.009",
+      "o": [
+        "0.009, 0.01, 0.06, 0.21, 0.308",
+        "0.01, 0.009, 0.06, 0.21, 0.308",
+        "0.06, 0.01, 0.21, 0.009, 0.308",
+        "0.308, 0.21, 0.06, 0.01, 0.009"
+      ],
+      "c": 0,
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L2.9",
+      "inputType": "order5",
+      "orderNumbers": [
+        "0.06",
+        "0.21",
+        "0.01",
+        "0.308",
+        "0.009"
+      ]
+    },
+    {
+      "t": "short",
+      "q": "Round 5.42734 to <strong>two decimal places</strong>.",
+      "a": "5.43",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L2.9",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "<strong>(a)</strong> 5 − 1.77 =",
+      "a": "3.23",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L2.10",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "<strong>(b)</strong> 5.4 × 2.06 =",
+      "a": "11.124",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L2.10",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Share 120 in the ratio <strong>1 : 7</strong>. Give both amounts.",
+      "a": "15 and 105|£15 and £105|15, 105",
+      "marks": 2,
+      "section_id": 3,
+      "section": "Ratio, Proportion and Rates",
+      "criterion": "L2.11",
+      "inputType": "ratio2",
+      "boxLabels": [
+        "Smaller share",
+        "Larger share"
+      ]
+    },
+    {
+      "t": "short",
+      "q": "A pasta recipe for <strong>4 people</strong> uses 200g of cheese. How much cheese for <strong>10 people</strong>?",
+      "a": "500|500g",
+      "marks": 1,
+      "section_id": 3,
+      "section": "Ratio, Proportion and Rates",
+      "criterion": "L2.11",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Work out: 3² − 4 × 2",
+      "a": "1",
+      "marks": 2,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L2.2",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "A bank pays 50p for every £1 saved. How much interest on savings of <strong>£250</strong>?",
+      "a": "£125|125",
+      "marks": 1,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L2.12",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "A boat hire costs £1,600. A <strong>20% discount</strong> is applied. What is the new price?",
+      "a": "£1280|1280",
+      "marks": 3,
+      "section_id": 1,
+      "section": "Number and FDP",
+      "criterion": "L2.5",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Change 0.7km into <strong>centimetres</strong>.",
+      "a": "70000|70,000",
+      "marks": 2,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "L2.13",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "1 gallon = 4.5 litres. How many litres in <strong>8 gallons</strong>?",
+      "a": "36|36 litres",
+      "marks": 1,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "L2.13",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "An apprentice earns £8/hour for 30 hours/week. How much after <strong>4 weeks</strong>?",
+      "a": "£960|960",
+      "marks": 2,
+      "section_id": 3,
+      "section": "Ratio, Proportion and Rates",
+      "criterion": "L2.11",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Work out the <strong>perimeter</strong> of a rectangle: 12cm × 5cm.",
+      "a": "34|34cm",
+      "marks": 1,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "L2.16",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "An L-shape: outer 10cm × 9cm, with a 2cm × 3cm corner removed. Work out the <strong>area</strong>.",
+      "a": "66|66cm²",
+      "marks": 3,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "L2.17",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "A cuboid has volume <strong>140cm³</strong>, height=5cm, depth=2cm. Find the missing length.",
+      "a": "14|14cm",
+      "marks": 2,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "L2.18",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Map scale 1:1,000,000. Distance on map = <strong>8cm</strong>. Actual distance in km?",
+      "a": "80|80km",
+      "marks": 2,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "L2.22",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "A right-angled triangle has a 60° angle. What is the <strong>third angle</strong>?",
+      "a": "30|30°",
+      "marks": 2,
+      "section_id": 4,
+      "section": "Geometry and Measures",
+      "criterion": "L2.19",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Coffee prices: £2, £3, £2, £5, £7, £4, £10, £1, £2. What is the <strong>median</strong>?",
+      "a": "£3|3",
+      "marks": 1,
+      "section_id": 5,
+      "section": "Statistics and Probability",
+      "criterion": "L2.24",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Same prices: £2, £3, £2, £5, £7, £4, £10, £1, £2. What is the <strong>mean</strong>?",
+      "a": "£4|4",
+      "marks": 2,
+      "section_id": 5,
+      "section": "Statistics and Probability",
+      "criterion": "L2.25",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "This week's temperature range = 12°C. Next week's = 3°C. Which is correct?",
+      "o": [
+        "Next week is more consistent",
+        "Next week is less consistent",
+        "The temperature is the same",
+        "Cannot tell from range alone"
+      ],
+      "c": 0,
+      "marks": 1,
+      "section_id": 5,
+      "section": "Statistics and Probability",
+      "criterion": "L2.26",
+      "inputType": "single"
+    },
+    {
+      "t": "short",
+      "q": "Probability of rolling 8 or more = 0.9. What is the probability of rolling <strong>less than 8</strong>?",
+      "a": "0.1",
+      "marks": 1,
+      "section_id": 5,
+      "section": "Statistics and Probability",
+      "criterion": "L2.27",
+      "inputType": "single"
+    },
+    {
+      "t": "mcq",
+      "q": "Alex says \"probability 0.2 means a 2% chance.\" Why is Alex <strong>wrong</strong>?",
+      "o": [
+        "0.2 equals 20%, not 2%",
+        "0.2 equals 0.2%, not 2%",
+        "0.2 and 2% are the same",
+        "Alex is correct"
+      ],
+      "c": 0,
+      "marks": 1,
+      "section_id": 5,
+      "section": "Statistics and Probability",
+      "criterion": "L2.28",
+      "inputType": "single"
+    }
+  ]
+};
+
+// Score thresholds from IEG mark schemes
+const IEG_SCORE_THRESHOLDS = {
+  Entry: {total:35, E1:[0,4], E2:[5,15], E3:[16,35], passToL1:32},
+  L1:    {total:65, passToL2:50},
+  L2:    {total:59, passExam:45}
+};
+
+// Adaptive level progression
+const IEG_LEVELS = ['Entry','L1','L2'];
+let mathsLevel = 'Entry';       // current paper level
+let mathsQIdx = 0;              // index within current level
+let mathsScores = {Entry:0, L1:0, L2:0}; // marks per level
+let mathsQLog = [];             // full answer log for modular scoring
+let mathsTotalQ = 0;            // total questions asked
+
+// How many questions per level before we decide to move up/stay
+const QUESTIONS_PER_LEVEL = {Entry:8, L1:10, L2:10};
+
+function initMaths(){
+  // Determine starting level from prior attainment if available
+  const priorFS = document.getElementById('g-fsma')?.value || '';
+  if(priorFS.includes('Level 2')) mathsLevel = 'L2';
+  else if(priorFS.includes('Level 1')) mathsLevel = 'L1';
+  else mathsLevel = 'Entry';
+
+  mathsQIdx = 0;
+  mathsScores = {Entry:0, L1:0, L2:0};
+  mathsQLog = [];
+  mathsTotalQ = 0;
+  mathsVocCache = {};   // cache of {level_idx: personalisedQuestionText}
+  closeInlineCalc();
+  // Personalise first batch of questions for vocational area (non-blocking)
+  personaliseFirstBatch();
+  loadMQ();
+}
+
+// Voc personalisation cache
+var mathsVocCache = {};
+
+function personaliseFirstBatch(){
+  var voc = learner.voc || '';
+  if(!voc || voc === '') return; // no personalisation without voc area
+  // Build a short list of questions to personalise (first 6)
+  var toPersonalise = [];
+  var bank = IEG_MQ[mathsLevel] || [];
+  bank.slice(0, 6).forEach(function(q, i){
+    if(q.t !== 'mcq') toPersonalise.push({idx: i, criterion: q.criterion, q: q.q.replace(/<[^>]+>/g,'')});
+  });
+  if(!toPersonalise.length) return;
+
+  var prompt = 'You are a maths teacher personalising questions for an apprentice in: ' + voc + '.\n' +
+    'For each question below, rewrite ONLY the context/scenario to be relevant to ' + voc + '.\n' +
+    'Keep the EXACT same mathematical operation, numbers, and difficulty.\n' +
+    'Return ONLY a JSON array of objects: [{idx:0, q:"rewritten question"}, ...]\n' +
+    'Questions:\n' +
+    toPersonalise.map(function(p){ return p.idx + ': ' + p.q; }).join('\n');
+
+  gasRun('personaliseQuestions', [prompt, voc], function(result){
+    if(!result || !result.questions) return;
+    result.questions.forEach(function(item){
+      mathsVocCache[mathsLevel + '_' + item.idx] = item.q;
+    });
+  }, null);
+}
+
+function getPersonalisedQ(q, idx){
+  var key = mathsLevel + '_' + idx;
+  if(mathsVocCache[key]) return mathsVocCache[key];
+  return null; // use original
+}
+
+function loadMQ(){
+  const bank = IEG_MQ[mathsLevel];
+  if(!bank || mathsQIdx >= bank.length || mathsTotalQ >= 28){
+    doneM(); return;
+  }
+  const q = bank[mathsQIdx];
+  const levelIdx = IEG_LEVELS.indexOf(mathsLevel);
+  const questionsThisLevel = QUESTIONS_PER_LEVEL[mathsLevel] || 8;
+
+  // Progress bar across all levels (max ~28 questions total)
+  const pct = Math.min(Math.round((mathsTotalQ / 28) * 100), 100);
+  document.getElementById('m-prog').style.width = pct + '%';
+  document.getElementById('m-prog-lbl').textContent = 'Question ' + (mathsTotalQ + 1);
+
+  const showCalc = mathsLevel !== 'Entry';
+  let html = '';
+  if(showCalc){
+    html += '<div style="display:flex;justify-content:flex-end;margin-bottom:.75rem;">' +
+      '<button class="btn-ghost" onclick="openInlineCalc()" style="padding:.45rem 1rem;font-size:.75rem;" id="btn-open-calc">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor;display:inline-block;vertical-align:middle;margin-right:4px;"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg> Calculator</button></div>';
+  }
+
+  // Section badge
+  const sectionColours = {1:'#31B7BC',2:'#A9C822',3:'#FFDD00',4:'#F08030',5:'#9C59BB'};
+  html += '<div style="display:inline-flex;align-items:center;gap:5px;background:' +
+    (sectionColours[q.section_id]||'#ccc') + '22;border:1px solid ' +
+    (sectionColours[q.section_id]||'#ccc') + '55;border-radius:20px;padding:3px 10px;margin-bottom:.85rem;">' +
+    '<span style="font-size:10px;font-weight:700;color:' + (sectionColours[q.section_id]||'#555') +
+    ';text-transform:uppercase;letter-spacing:.08em;">' + q.section + '</span>' +
+    '<span style="font-size:10px;color:var(--text-secondary);">· ' + q.criterion + '</span></div>';
+  // Use voc-personalised question text if available
+  var displayQ = getPersonalisedQ(q, mathsQIdx) || q.q;
+
+  if(q.t === 'mcq'){
+    html += '<p class="maths-q">' + displayQ + '</p><div class="options" id="m-opts">' +
+      q.o.map((o,i) => '<div class="opt" id="mo-' + i + '" onclick="selM(' + i + ')">' +
+        '<div class="opt-ltr">' + String.fromCharCode(65+i) + '</div><span>' + o + '</span></div>').join('') +
+      '</div>';
+  } else {
+    html += '<p class="maths-q">' + q.q + '</p>' +
+      '<input type="text" class="maths-inp" id="m-inp" placeholder="Your answer…" ' +
+      'inputmode="decimal">';
+  }
+  html += '<div class="m-feedback" id="m-fb">Answer recorded — click Next to continue.</div>';
+  document.getElementById('m-q-panel').innerHTML = html;
+
+  const btn = document.getElementById('btn-mc');
+  btn.innerHTML = 'Next <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>';
+  btn.onclick = handleMNext;
+  btn.disabled = q.t === 'mcq';
+  // Enter key submits short-answer input
+  setTimeout(function(){
+    var inp = document.getElementById('m-inp');
+    if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') handleMNext(); });
+  }, 50);
+
+  updateCIAdv();
+  mAns = false; mSel = null;
+}
+
+function selM(i){
+  if(mAns) return;
+  mSel = i;
+  document.querySelectorAll('#m-opts .opt').forEach((o,idx) => o.classList.toggle('sel', idx===i));
+  document.getElementById('btn-mc').disabled = false;
+}
+
+// Helper: detect if a question has multiple answer parts
+// ── MATHS INPUT RENDERER ──────────────────────────────────────────────────
+// Builds the input HTML for each question type.
+// Returns an HTML string to inject into the question panel.
+function renderMathsInputs(q){
+  var iType = q.inputType || 'single';
+  var html = '';
+  var boxStyle = 'width:100%;max-width:90px;padding:.65rem .75rem;border:1.5px solid var(--border);' +
+    'border-radius:10px;font-family:\'Montserrat\',sans-serif;font-size:1rem;font-weight:700;' +
+    'background:var(--input-bg);color:var(--text-primary);text-align:center;outline:none;' +
+    'transition:border-color .15s;';
+  var wideBoxStyle = boxStyle.replace('max-width:90px','max-width:160px').replace('text-align:center','');
+
+  // ORDER — n individual boxes for each number to be placed in order
+  if(iType.startsWith('order')){
+    var count = parseInt(iType.replace('order','')) || 5;
+    // Extract the source numbers from the question for placeholder context
+    var nums = q.orderNumbers || [];
+    html += '<p style="font-size:.8rem;color:var(--text-secondary);margin-bottom:.75rem;font-weight:600;">' +
+      'Write each number in order — one per box:</p>';
+    html += '<div id="m-parts" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;">';
+    for(var i=0; i<count; i++){
+      html += '<div style="display:flex;flex-direction:column;align-items:center;gap:3px;">' +
+        '<span style="font-size:10px;font-weight:700;color:var(--text-secondary);letter-spacing:.06em;">' + (i+1) + '</span>' +
+        '<input type="text" class="maths-inp" id="m-inp-' + i + '" ' +
+        'style="' + boxStyle + 'margin:0;" ' +
+        'inputmode="decimal" data-part="' + i + '" placeholder="–">' +
+        '</div>';
+    }
+    html += '</div>';
+
+  // BOXES3 — three separate inputs with labels (e.g. rounding: 37→, 141→, 15→)
+  } else if(iType === 'boxes3'){
+    var labels = q.boxLabels || ['1st','2nd','3rd'];
+    html += '<div id="m-parts" style="display:flex;flex-direction:column;gap:.6rem;">';
+    for(var j=0; j<3; j++){
+      html += '<div style="display:flex;align-items:center;gap:.75rem;">' +
+        '<span style="font-size:.85rem;font-weight:700;min-width:52px;color:var(--text-primary);">' + labels[j] + '</span>' +
+        '<input type="text" class="maths-inp" id="m-inp-' + j + '" ' +
+        'style="' + boxStyle + 'margin:0;" ' +
+        'inputmode="decimal" data-part="' + j + '" placeholder="...">' +
+        '</div>';
+    }
+    html += '</div>';
+
+  // BOXES2 — two inputs (sequence: 2 missing numbers)
+  } else if(iType === 'boxes2'){
+    var lab2 = q.boxLabels || ['1st missing', '2nd missing'];
+    html += '<div id="m-parts" style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;">';
+    for(var k=0; k<2; k++){
+      html += '<div style="display:flex;flex-direction:column;align-items:center;gap:3px;">' +
+        '<span style="font-size:10px;font-weight:700;color:var(--text-secondary);">' + lab2[k] + '</span>' +
+        '<input type="text" class="maths-inp" id="m-inp-' + k + '" ' +
+        'style="' + boxStyle + 'margin:0;" ' +
+        'inputmode="decimal" data-part="' + k + '" placeholder="?">' +
+        '</div>';
+    }
+    html += '</div>';
+
+  // BOXES1 — single box (1 missing number in sequence)
+  } else if(iType === 'boxes1'){
+    html += '<input type="text" class="maths-inp" id="m-inp" ' +
+      'style="' + boxStyle.replace('max-width:90px','max-width:140px') + 'margin:0;" ' +
+      'inputmode="decimal" placeholder="?">';
+
+  // RATIO2 — two boxes labelled for ratio sharing
+  } else if(iType === 'ratio2'){
+    var rlab = q.boxLabels || ['Smaller share','Larger share'];
+    html += '<div id="m-parts" style="display:flex;gap:.75rem;align-items:flex-start;flex-wrap:wrap;">';
+    for(var r=0; r<2; r++){
+      html += '<div style="display:flex;flex-direction:column;gap:4px;">' +
+        '<span style="font-size:10px;font-weight:700;color:var(--text-secondary);">' + rlab[r] + '</span>' +
+        '<input type="text" class="maths-inp" id="m-inp-' + r + '" ' +
+        'style="' + wideBoxStyle + 'margin:0;" ' +
+        'inputmode="decimal" data-part="' + r + '" placeholder="£...">' +
+        '</div>';
+    }
+    html += '</div>';
+
+  // SINGLE — default one wide input
+  } else {
+    html += '<input type="text" class="maths-inp" id="m-inp" ' +
+      'placeholder="Your answer\u2026" inputmode="decimal">';
+  }
+  return html;
+}
+
+
+// Collect all input values from current question
+function collectMathsAnswer(){
+  var parts = document.querySelectorAll('#m-parts input');
+  if(parts.length > 0){
+    return Array.from(parts).map(function(p){ return p.value.trim(); }).join(', ');
+  }
+  var single = document.getElementById('m-inp');
+  return single ? single.value.trim() : '';
+}
+
+function handleMNext(){
+  const bank = IEG_MQ[mathsLevel];
+  const q = bank[mathsQIdx];
+  let isCorrect = false;
+  let studentAnswer = '';
+
+  if(q.t === 'mcq'){
+    if(mSel === null) return;
+    studentAnswer = q.o[mSel];
+    isCorrect = mSel === q.c;
+    document.querySelectorAll('#m-opts .opt').forEach(function(o){ o.classList.add('locked'); });
+  } else {
+    studentAnswer = collectMathsAnswer();
+    if(!studentAnswer){ alert('Please enter an answer.'); return; }
+    const accepted = q.a.split('|');
+    const userClean = studentAnswer.toLowerCase().replace(/[£,\s]/g,'');
+    isCorrect = accepted.some(function(a){
+      const ac = a.toLowerCase().replace(/[£,\s]/g,'');
+      return userClean === ac || (parseFloat(userClean) === parseFloat(ac) && !isNaN(parseFloat(ac)));
+    });
+    document.querySelectorAll('#m-q-panel input').forEach(function(i){ i.disabled = true; });
+  }
+
+  if(isCorrect) mathsScores[mathsLevel] += q.marks;
+
+  // Log
+  mathsQLog.push({
+    question:      q.q.replace(/<[^>]+>/g,''),
+    studentAnswer: studentAnswer,
+    correctAnswer: q.t === 'mcq' ? q.o[q.c] : q.a.split('|')[0],
+    level:         mathsLevel,
+    section_id:    q.section_id,
+    section_name:  q.section,
+    criterion_id:  q.criterion,
+    isCorrect:     isCorrect,
+    marks:         q.marks,
+    marksAwarded:  isCorrect ? q.marks : 0
+  });
+
+  // Advance immediately — no two-step
+  mathsQIdx++;
+  mathsTotalQ++;
+  const questionsThisLevel = QUESTIONS_PER_LEVEL[mathsLevel] || 8;
+  const levelIdx = IEG_LEVELS.indexOf(mathsLevel);
+
+  if(mathsQIdx >= questionsThisLevel){
+    const levelBank = IEG_MQ[mathsLevel];
+    const maxMarks = levelBank.slice(0, mathsQIdx).reduce(function(s,q){ return s+q.marks; }, 0);
+    const pct = maxMarks > 0 ? (mathsScores[mathsLevel] / maxMarks) * 100 : 0;
+    if(pct >= 60 && levelIdx < IEG_LEVELS.length - 1){
+      mathsLevel = IEG_LEVELS[levelIdx + 1];
+      mathsQIdx = 0;
+    }
+  }
+
+  if(mathsTotalQ >= 28 || mathsQIdx >= (IEG_MQ[mathsLevel]||[]).length){
+    doneM(); return;
+  }
+  loadMQ();
+}
+
+function doneM(){
+  closeInlineCalc();
+  // Determine final maths level from scores
+  const entryScore = mathsScores['Entry'];
+  const l1Score = mathsScores['L1'];
+  const l2Score = mathsScores['L2'];
+  let mathsRecommendedLevel = 'Entry 1';
+  if(l2Score > 0) mathsRecommendedLevel = l2Score >= 45 ? 'Level 2 (exam paper)' : 'Level 2';
+  else if(l1Score > 0) mathsRecommendedLevel = l1Score >= 50 ? 'Level 1 (exam paper)' : 'Level 1';
+  else if(entryScore >= 16) mathsRecommendedLevel = 'Entry 3';
+  else if(entryScore >= 5)  mathsRecommendedLevel = 'Entry 2';
+  else mathsRecommendedLevel = 'Entry 1';
+  learner.mathsLevel = mathsRecommendedLevel;
+  learner.mathsScores = mathsScores;
+  // Pass full log to submission payload
+  mathsAnswerLog = mathsQLog;
+  markDone('maths');
+  backToMods();
+}
+
+// Retain mAns and mSel as module-level vars for use by engine above
+let mAns = false, mSel = null;
+
+
+
+// ═══════════════ WRITING TASK — Real IEG Assessment ═══════════════
+// Single standardised prompt, contextualised to vocational area
+// Mark scheme: Entry (E1 bench=8, E2=14, E3=20) | L1&L2 grid (Comp 12 + SPaG 9, L2=13+)
+function getWritingTask(voc){
+  const vocLower=(voc||'').toLowerCase();
+  const tripDestinations={
+    'hospitality':'a local restaurant and cookery school',
+    'catering':'a local restaurant and cookery school',
+    'health':'a care home and community centre',
+    'social care':'a care home and community centre',
+    'engineering':'an engineering museum',
+    'motor vehicle':'a motor museum',
+    'construction':'a construction site and heritage building',
+    'bricklaying':'a construction site and heritage building',
+    'carpentry':'a construction site and heritage building',
+    'plumbing':'a construction site and heritage building',
+    'electrical':'a technology and engineering centre',
+    'animal':'a wildlife park and nature reserve',
+    'sport':'a sports stadium and leisure centre',
+    'hair':'a professional salon and beauty academy',
+    'beauty':'a professional salon and beauty academy',
+    'performing arts':'a theatre and performing arts centre',
+    'music':'a theatre and performing arts centre',
+    'early years':'a primary school and children\'s museum',
+    'travel':'a visitor attraction and tourism centre',
+    'art':'an art gallery and design studio',
+    'design':'an art gallery and design studio',
+    'media':'a TV studio and media centre',
+    'photography':'an art gallery and design studio',
+    'business':'a business park and enterprise centre',
+    'public services':'an emergency services open day',
+    'uniformed':'an emergency services open day',
+    'information technology':'a technology centre and innovation hub',
+    'digital':'a technology centre and innovation hub',
+    'skills for working':'a community centre and local visitor attraction',
+    'inspire hub':'a community centre and local visitor attraction',
+    'jobsmart':'a local employer and community centre',
+    'learner engagement':'a community centre and visitor attraction',
+    'supported internship':'a local employer and workplace',
+    'creative media':'a TV studio and media centre'
+  };
+  let dest='a theme park/zoo';
+  for(const[key,val] of Object.entries(tripDestinations)){
+    if(vocLower.includes(key)){dest=val;break;}
+  }
+  return {
+    wl:'150–300 words',
+    stimulus:`<strong>Message from your tutor:</strong><br><em>"Our class recently visited ${dest} for a college trip. I'd like everyone to write a review of the day out which will be published in the college newsletter. Please be honest and include plenty of detail — other students will use this to decide whether to visit!"</em>`,
+    task:`<strong>Write a review</strong> of your college trip to ${dest} for the college newsletter.<br><br>In your review you should:<br>
+<ul style="margin:.5rem 0 .5rem 1.2rem;line-height:2;font-size:.875rem;">
+<li>Describe what you <strong>liked</strong> about the day</li>
+<li>Describe what you <strong>disliked</strong> about the day</li>
+<li>Explain how and why the trip could have been <strong>improved</strong></li>
+<li>Say whether you would <strong>recommend</strong> the trip to other students</li>
+</ul>
+<p style="font-size:.8rem;color:var(--text-secondary);margin-top:.75rem;">You may also want to use paragraphs, varied sentence types, and different punctuation (question marks, commas, apostrophes).</p>`
+  };
+}
+
+const readLevels=['E1','E2','E3','L1','L2'];
+
+
+// ═══════════════ STATE ═══════════════
+let learner={fn:'',sn:'',sid:'',site:'',voc:''};
+let mathsAnswerLog = []; // Tracks {question, studentAnswer, correctAnswer, section_id, section_name, criterion_id, isCorrect}
+
+// Maths module section mapping (mirrors GAS MATHS_MODULES)
+const MATHS_SECTION_MAP = {
+  E1: {number:'Number and FDP',geometry:'Geometry and Measures',stats:'Statistics and Probability'},
+  E2: {number:'Number and FDP',geometry:'Geometry and Measures',stats:'Statistics and Probability'},
+  E3: {number:'Number and FDP',ratio:'Ratio, Proportion & Rates',geometry:'Geometry and Measures',stats:'Statistics and Probability'},
+  L1: {number:'Number and FDP',algebra:'Algebra',ratio:'Ratio, Proportion & Rates',geometry:'Geometry and Measures',stats:'Statistics and Probability'},
+  L2: {number:'Number and FDP',algebra:'Algebra',ratio:'Ratio, Proportion & Rates',geometry:'Geometry and Measures',stats:'Statistics and Probability'},
+  GCSEf:{number:'Number and FDP',algebra:'Algebra',geometry:'Geometry and Measures'},
+  GCSEh:{algebra:'Algebra',geometry:'Geometry and Measures',stats:'Statistics and Probability'}
+};
+
+// ═══════════════ VOCATIONAL AREA DATA ═══════════════
+const VOC_AREAS = {
+  Peterborough: [
+    'Animal Care','Art and Design','Beauty Therapy','Bricklaying','Business',
+    'Carpentry','Construction','Early Years','Engineering','Photography and Graphic Design',
+    'Hairdressing and Barbering','Hospitality and Catering',
+    'Information Technology','Jobsmart','Learner Engagement','Media Studies',
+    'Motor Vehicle','Performing Arts and Music','Plumbing',
+    'Public and Uniformed Services','Sport','Supported Internship','Travel and Tourism'
+  ],
+  Stamford: [
+    'Animal Care','Art and Design','Beauty Therapy','Business','Carpentry',
+    'Early Years','Electrical Installations','Hairdressing and Barbering',
+    'Health and Social Care','Hospitality and Catering','Inspire Hub',
+    'Motor Vehicle','Performing Arts and Music','Plumbing',
+    'Public and Uniformed Services','Skills for Working and Living','Sport',
+    'Creative Media'
+  ]
+};
+
+function selectSite(site){
+  // Update hidden input
+  document.getElementById('site').value = site;
+
+  // Style pills
+  const pillPtbr  = document.getElementById('pill-ptbr');
+  const pillStmfd = document.getElementById('pill-stmfd');
+  const ptbrColor  = '#a9c822';
+  const stmfdColor = '#ffdd00';
+
+  pillPtbr.style.borderColor  = site==='Peterborough' ? ptbrColor  : 'var(--border)';
+  pillPtbr.style.background   = site==='Peterborough' ? ptbrColor  : 'var(--input-bg)';
+  pillPtbr.style.color        = site==='Peterborough' ? '#1c2126'  : 'var(--text-primary)';
+  pillStmfd.style.borderColor = site==='Stamford'     ? stmfdColor : 'var(--border)';
+  pillStmfd.style.background  = site==='Stamford'     ? stmfdColor : 'var(--input-bg)';
+  pillStmfd.style.color       = site==='Stamford'     ? '#1c2126'  : 'var(--text-primary)';
+
+  // Populate vocational area dropdown
+  const vocSel = document.getElementById('voc');
+  vocSel.innerHTML = '<option value="">Select your vocational area…</option>';
+  (VOC_AREAS[site]||[]).slice().sort().forEach(v=>{
+    const o = document.createElement('option');
+    o.value = v; o.textContent = v;
+    vocSel.appendChild(o);
+  });
+  vocSel.disabled = false;
+  vocSel.style.opacity = '1';
+  const vocIcon = document.getElementById('voc-icon');
+  if(vocIcon) vocIcon.style.opacity = '1';
+
+  // Animate in the vocational area field
+  const wrap = document.getElementById('voc-wrap');
+  if(wrap){
+    wrap.style.maxHeight = '130px';
+    wrap.style.opacity   = '1';
+    wrap.style.marginBottom = '0';
+  }
+}
+
+// Keep filterVocAreas as alias in case anything else calls it
+function filterVocAreas(){ const s=document.getElementById('site').value; if(s) selectSite(s); }
+let done=new Set();
+let a11yOpen=false;
+let calcInlineOpen=false;
+
+// A11Y record (stored at submit for JCQ)
+let a11yRecord={overlay:'none',fontSize:'normal',spacing:'normal',darkMode:false,dyslexic:false};
+
+// JCQ timing
+let globalSecs=0,globalInterval=null,timerHidden=false;
+let writingStartSecs=0,writingStandardTime=45*60; // 45min standard for writing
+let writingSnapshot=null; // {text, words, secs} at standard time
+let writingSnapshotTaken=false;
+let moduleTimings={reading:0,writing:0,maths:0};
+let moduleStarts={reading:0,writing:0,maths:0};
+
+// ═══════════════ GLOBAL TIMER ═══════════════
+function startGlobalTimer(){
+  if(globalInterval)return;
+  const saved=sessionStorage.getItem('ieg_t');
+  if(saved)globalSecs=parseInt(saved)||0;
+  globalInterval=setInterval(()=>{
+    globalSecs++;
+    sessionStorage.setItem('ieg_t',globalSecs);
+    updateTimerDisplays();
+    checkWritingSnapshot();
+  },1000);
+}
+function updateTimerDisplays(){
+  const s=globalSecs;
+  const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;
+  const str=timerHidden?'--:--':h>0?`${pad(h)}:${pad(m)}:${pad(sec)}`:`${pad(m)}:${pad(sec)}`;
+  ['gt','rt','wt','mt'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=str;});
+}
+function pad(n){return String(n).padStart(2,'0');}
+function toggleTimerVis(){
+  timerHidden=!timerHidden;
+  const tvEl=document.getElementById('tv-icon');
+  if(tvEl){ tvEl.textContent = timerHidden ? 'timer' : 'timer_off'; }
+  updateTimerDisplays();
+}
+
+// ═══════════════ JCQ WRITING SNAPSHOT ═══════════════
+function checkWritingSnapshot(){
+  if(writingSnapshotTaken)return;
+  if(!moduleStarts.writing)return;
+  const writingSecs=globalSecs-moduleStarts.writing;
+  if(writingSecs>=writingStandardTime){
+    const ed=document.getElementById('w-ed');
+    if(!ed)return;
+    const text=ed.innerText||'';
+    const words=text.trim()?text.trim().split(/\s+/).length:0;
+    writingSnapshot={text,words,secsUsed:writingSecs,globalSecs};
+    writingSnapshotTaken=true;
+    document.getElementById('jcq-w').classList.add('show');
+  }
+}
+
+// ═══════════════ SCREENS ═══════════════
+function showS(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function showLoad(msg){document.getElementById('load-txt').textContent=msg||'Loading…';document.getElementById('load-bg').classList.add('show');}
+function hideLoad(){document.getElementById('load-bg').classList.remove('show');}
+
+// ═══════════════ LOGIN ═══════════════
+function gasRun(fn, args, onSuccess, onFail){
+  // Graceful wrapper: works both as deployed GAS web app AND as standalone HTML
+  try {
+    if(typeof google !== 'undefined' && google.script && google.script.run){
+      let runner = google.script.run.withSuccessHandler(onSuccess||function(){}).withFailureHandler(onFail||function(){});
+      runner[fn].apply(runner, args||[]);
+    } else {
+      // Not deployed yet — skip the server call, proceed directly
+      if(onSuccess) onSuccess(null);
+    }
+  } catch(e) {
+    if(onFail) onFail(e); else if(onSuccess) onSuccess(null);
+  }
+}
+
+function goToGrades(){
+  const fn=document.getElementById('fn').value.trim();
+  const sn=document.getElementById('sn').value.trim();
+  const sid=document.getElementById('sid').value.trim();
+  const site=document.getElementById('site').value;
+  const voc=document.getElementById('voc').value;
+  const err=document.getElementById('login-err');
+  if(!fn||!sn||!sid||!site||!voc){err.style.display='block';err.textContent='Please fill in all fields before continuing.';return;}
+  err.style.display='none';
+  learner={fn,sn,sid,site,voc};
+  // Attempt SID lookup — falls back gracefully if not deployed
+  gasRun('getStudentBySID',[sid],function(result){
+    if(result && result.success){
+      learner.tutor = result.tutor || '';
+      learner.email = result.email || '';
+      learner.centuryLevel = result.centuryLevel || '';
+    }
+    showS('s-grades');
+  }, function(){ showS('s-grades'); });
+}
+function goToModules(){
+  showLoad("Setting up your assessment…");
+  setTimeout(()=>{
+    hideLoad();
+    document.getElementById('r-name').textContent=learner.fn;
+    updateModMsg();
+    showS('s-modules');
+    startGlobalTimer();
+  },900);
+}
+function backToMods(){stopTTS();showS('s-modules');updateModMsg();}
+function goHome(){if(confirm('Return to the start? Your progress will be saved in this session.')){stopTTS();showS('s-login');}}
+
+// ═══════════════ DYNAMIC MODULE MESSAGE ═══════════════
+const msgs={
+  none:{h:"Which section would you like to start with?",ic:"waving_hand",t:(n)=>`<strong>Hi ${n}!</strong> You have three sections to complete — English Reading, English Writing and Mathematics. You can do them in any order. Take your time and give each one your best effort.`},
+  reading:{h:"Great start — keep going!",ic:"thumb_up",t:(n)=>`<strong>English Reading complete!</strong> Well done, ${n}. You still have English Writing and Mathematics to finish. Click either one to continue.`},
+  writing:{h:"One down — two to go!",ic:"edit",t:(n)=>`<strong>English Writing complete!</strong> Good work, ${n}. English Reading and Mathematics still to go — choose whichever you'd like to do next.`},
+  maths:{h:"Maths done — nearly there!",ic:"calculate",t:(n)=>`<strong>Mathematics complete!</strong> Well done, ${n}. English Reading and English Writing still to finish. You're making great progress.`},
+  reading_writing:{h:"Almost there — just Maths left!",ic:"star",t:(n)=>`<strong>Two sections complete!</strong> Excellent work, ${n}. Reading and Writing are done — just Mathematics to go!`},
+  reading_maths:{h:"Nearly finished — just Writing left!",ic:"star",t:(n)=>`<strong>Two sections complete!</strong> Great effort, ${n}. Reading and Maths are done — just English Writing remaining. Take your time.`},
+  writing_maths:{h:"Almost there — just Reading left!",ic:"star",t:(n)=>`<strong>Two sections complete!</strong> Well done, ${n}. Writing and Maths are done — just English Reading to finish. You're in the home stretch!`},
+  all:{h:"All sections complete — brilliant!",ic:"celebration",t:(n)=>`<strong>You've completed all three sections!</strong> Fantastic work, ${n}. Click Submit Assessment below to send your results to your tutor.`}
+};
+function updateModMsg(){
+  let key='none';
+  if(done.size===3)key='all';
+  else if(done.size===2){
+    if(!done.has('reading'))key='writing_maths';
+    else if(!done.has('writing'))key='reading_maths';
+    else key='reading_writing';
+  } else if(done.size===1)key=[...done][0];
+  const m=msgs[key],n=learner.fn||'there';
+  document.getElementById('mod-h').textContent=m.h;
+  const iconEl=document.getElementById('mod-msg-icon');
+  const iconMap={waving_hand:'hand_gesture',thumb_up:'thumb_up',edit:'edit_document',calculate:'function',star:'auto_stories',celebration:'thumb_up'};
+  if(iconEl){ iconEl.textContent=iconMap[m.ic]||'thumb_up'; }
+  document.getElementById('mod-msg-txt').innerHTML=m.t(n);
+}
+function startMod(mod){
+  if(document.getElementById('mc-'+mod).classList.contains('completed'))return;
+  moduleStarts[mod]=globalSecs;
+  if(mod==='reading'){initReading();showS('s-reading');}
+  else if(mod==='writing'){initWriting();showS('s-writing');}
+  else if(mod==='maths'){
+    // Show construction modal
+    // Maths is now live — start directly
+initMaths();showS('s-maths');
+    return;
+  }
+}
+function markDone(mod){
+  if(moduleStarts[mod])moduleTimings[mod]=globalSecs-moduleStarts[mod];
+  done.add(mod);
+  document.getElementById('mc-'+mod).classList.add('completed');
+  if(done.size===3){
+    document.getElementById('all-done-msg').style.display='block';
+    document.getElementById('btn-submit').disabled=false;
+  }
+}
+function finishAll(){
+  showLoad("Finalising your assessment…");
+  // Small delay then show results — all data already submitted per-module
+  setTimeout(()=>{hideLoad();buildJCQSummary();showS('s-results');},2000);
+}
+
+function buildJCQSummary(){
+  const fmtTime=s=>{const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return h>0?`${h}h ${pad(m)}m ${pad(sec)}s`:`${pad(m)}m ${pad(sec)}s`;};
+  const total=globalSecs;
+  let html=`<p><strong>Total time:</strong> ${fmtTime(total)}</p>`;
+  html+=`<p><strong>Reading:</strong> ${moduleTimings.reading?fmtTime(moduleTimings.reading):'Not recorded'}</p>`;
+  html+=`<p><strong>Writing:</strong> ${moduleTimings.writing?fmtTime(moduleTimings.writing):'Not recorded'}`;
+  if(writingSnapshot){
+    html+=` &nbsp;<span style="color:var(--success);font-weight:700;">(JCQ: ${writingSnapshot.words} words at ${fmtTime(writingSnapshot.secsUsed)} — standard time response recorded)</span>`;
+  }
+  html+=`</p><p><strong>Mathematics:</strong> ${moduleTimings.maths?fmtTime(moduleTimings.maths):'Not recorded'}</p>`;
+  // A11Y
+  const ovName=a11yRecord.overlay==='none'?'None':{
+    'rgba(255,240,100,.28)':'Cream','rgba(100,160,255,.2)':'Blue',
+    'rgba(80,180,80,.18)':'Green','rgba(240,80,120,.16)':'Rose',
+    'rgba(160,90,220,.16)':'Lavender','rgba(130,130,150,.18)':'Grey'
+  }[a11yRecord.overlay]||a11yRecord.overlay;
+  html+=`<p style="margin-top:6px;"><strong>Accessibility settings used:</strong> Overlay: ${ovName} · Font size: ${a11yRecord.fontSize} · Spacing: ${a11yRecord.spacing}`;
+  if(a11yRecord.darkMode)html+=` · Dark mode`;
+  if(a11yRecord.dyslexic)html+=` · OpenDyslexic font`;
+  html+=`</p>`;
+  html+=`<p style="margin-top:6px;font-style:italic;font-size:.75rem;">This record supports JCQ compliance for access arrangements including extra time and colour overlays.</p>`;
+  document.getElementById('jcq-detail').innerHTML=html;
+}
+
+// ═══════════════ ENGLISH READING ═══════════════
+let rLv='E2',rDone={},rLvCorr=0,rTot=0,rQ=null,rSel=null,rAns=false;
+// ═══════════════ HIGHLIGHTER ═══════════════
+let hlColour = null;
+let hlPanelOpen = false;
+const HL_COLOURS = {yellow:'#FFE566', cyan:'#93E4F0', lime:'#B5ECA0', pink:'#F9B8D0'};
+
+function toggleHLPanel(){
+  hlPanelOpen = !hlPanelOpen;
+  const panel = document.getElementById('hl-panel');
+  panel.classList.toggle('open', hlPanelOpen);
+}
+
+function setHL(col){
+  hlColour = col;
+  // Update icon button: filled coloured circle background
+  const hex = HL_COLOURS[col] || '#FFE566';
+  ['btn-hl-toggle','btn-hl-toggle-w'].forEach(id => {
+    const btn = document.getElementById(id);
+    if(btn){ btn.style.background=hex; btn.style.borderColor=hex; btn.style.color='#1c2126'; }
+  });
+  // Highlight all swatch borders
+  document.querySelectorAll('.hl-btn').forEach(b => b.style.outline = 'none');
+  const active = document.getElementById('hl-'+col);
+  if(active) active.style.outline = '2.5px solid #1c2126';
+  // Close panel
+  hlPanelOpen = false;
+  const panel = document.getElementById('hl-panel');
+  if(panel) panel.classList.remove('open');
+  document.getElementById('r-texts').style.cursor = 'text';
+}
+
+function clearHLActive(){
+  hlColour = null;
+  // Reset icon buttons
+  ['btn-hl-toggle','btn-hl-toggle-w'].forEach(id => {
+    const btn = document.getElementById(id);
+    if(btn){ btn.style.background=''; btn.style.borderColor=''; btn.style.color=''; }
+  });
+  document.querySelectorAll('.hl-btn').forEach(b => b.style.outline = 'none');
+  document.getElementById('r-texts').style.cursor = 'default';
+  hlPanelOpen = false;
+  const panel = document.getElementById('hl-panel');
+  if(panel) panel.classList.remove('open');
+}
+
+// Legacy aliases
+function clearHL(){ clearHLActive(); }
+
+document.addEventListener('mouseup', function(e){
+  if(!hlColour) return;
+  const rTexts = document.getElementById('r-texts');
+  const wPrompt = document.getElementById('w-prompt-panel');
+  const inReading = rTexts && rTexts.contains(e.target);
+  const inWriting = wPrompt && wPrompt.contains(e.target);
+  if(!inReading && !inWriting) return;
+  const sel = window.getSelection();
+  if(!sel || sel.isCollapsed) return;
+  const range = sel.getRangeAt(0);
+  const span = document.createElement('mark');
+  span.className = 'hl-'+hlColour;
+  span.style.cssText = 'background:'+HL_COLOURS[hlColour]+';border-radius:2px;padding:0 1px;';
+  try { range.surroundContents(span); } catch(err){
+    document.execCommand('hiliteColor', false, HL_COLOURS[hlColour]||'#FFE566');
+  }
+  sel.removeAllRanges();
+});
+
+// Close hl panel on outside click
+document.addEventListener('click', function(e){
+  if(hlPanelOpen && !document.getElementById('btn-hl-toggle').contains(e.target) && !document.getElementById('hl-panel').contains(e.target)){
+    hlPanelOpen = false;
+    const panel = document.getElementById('hl-panel');
+    if(panel) panel.classList.remove('open');
+  }
+});
+
+// ═══════════════ READING — Sequential Real Assessment ═══════════════
+function initReading(){
+  rQIdx=0; rScores=[]; rTotalMarks=0;
+  // Reset all text panels
+  Object.values(READING_TEXTS).forEach(t=>{
+    const el=document.getElementById(t.id);
+    if(el){el.innerHTML='';el.style.display='none';}
+  });
+  loadReadingQ();
+}
+
+function loadReadingQ(){
+  if(rQIdx >= READING_QS.length){doneR();return;}
+  const rQ = READING_QS[rQIdx];
+  const total = READING_QS.length;
+  const marksAcc = READING_QS.slice(0,rQIdx).reduce((s,q)=>s+q.marks,0);
+
+  document.getElementById('r-prog').style.width=Math.round((rQIdx/total)*100)+'%';
+  document.getElementById('r-prog-lbl').textContent=`Question ${rQ.n} of 30`;
+  document.getElementById('btn-rn').disabled=true;
+
+  // Show the relevant text panel
+  Object.values(READING_TEXTS).forEach(t=>{
+    const el=document.getElementById(t.id);
+    if(el) el.style.display='none';
+  });
+  const txt = READING_TEXTS[rQ.textId];
+  if(txt){
+    const el=document.getElementById(txt.id);
+    if(el){
+      el.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;">
+        <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--text-secondary);">${txt.label||'Text'}</span>
+        <button class="icon-btn" id="btn-read-aloud-r" onclick="toggleReadAloud('reading')" title="Listen to this text" aria-label="Read aloud" style="width:28px;height:28px;flex-shrink:0;">
+          <span class="material-symbols-outlined" style="font-size:16px;line-height:1;">ear_sound</span>
+        </button>
+      </div>`+txt.html;
+      el.style.display='block';
+    }
+    document.getElementById('r-texts').scrollTop=0;
+  }
+
+  // Build question HTML
+  const marksIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:12px;height:12px;display:inline-block;vertical-align:middle;fill:currentColor;"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`;
+  let html = `<div class="r-q-card">
+    <div class="r-section-lbl">${rQ.sectionLabel}</div>
+    <div class="gcse-marks">${marksIcon} ${rQ.marks} mark${rQ.marks>1?'s':''}</div>
+    <p class="question-text" style="margin-bottom:1rem;">${rQ.q}</p>`;
+
+  if(rQ.t==='mcq'){
+    html+=`<div class="options" id="r-opts">${rQ.o.map((o,i)=>`<div class="opt" id="ro-${i}" onclick="selReadingOpt(${i})"><div class="opt-ltr">${String.fromCharCode(65+i)}</div><span>${o}</span></div>`).join('')}</div>`;
+  } else if(rQ.t==='short'){
+    html+=`<textarea class="written-resp" id="r-written" placeholder="Write your answer here…" style="min-height:70px;" oninput="checkRInput()"></textarea>`;
+  } else if(rQ.t==='multi'){
+    html+=`<p style="font-size:.8rem;color:var(--text-secondary);margin-bottom:.5rem;">Give <strong>two</strong> answers:</p>
+      <input type="text" class="maths-inp" id="r-ans1" placeholder="First answer…" oninput="checkRInput()" style="margin-bottom:.5rem;">
+      <input type="text" class="maths-inp" id="r-ans2" placeholder="Second answer…" oninput="checkRInput()">`;
+  } else if(rQ.t==='multi2'){
+    html+=`<p style="font-size:.8rem;color:var(--text-secondary);margin-bottom:.5rem;">Select the <strong>two</strong> correct answers:</p>
+      <div class="options" id="r-opts">
+        ${['A','B','C','D','E'].map((ltr,i)=>`<div class="opt" id="ro-${i}" onclick="selReadingMulti(${i})"  style="padding:.6rem .9rem;"><div class="opt-ltr">${ltr}</div><span style="font-size:.83rem;">${ltr}</span></div>`).join('')}
+      </div>`;
+  }
+  html += `</div>`;
+  document.getElementById('r-card').innerHTML=html;
+  document.getElementById('r-qpanel').scrollTop=0;
+  applyOv();
+}
+
+let rMultiSel=new Set();
+function selReadingOpt(i){
+  rSel=i;
+  document.querySelectorAll('#r-opts .opt').forEach((o,idx)=>o.classList.toggle('sel',idx===i));
+  document.getElementById('btn-rn').disabled=false;
+}
+function selReadingMulti(i){
+  if(rMultiSel.has(i)) rMultiSel.delete(i);
+  else if(rMultiSel.size<2) rMultiSel.add(i);
+  document.querySelectorAll('#r-opts .opt').forEach((o,idx)=>o.classList.toggle('sel',rMultiSel.has(idx)));
+  document.getElementById('btn-rn').disabled=rMultiSel.size<2;
+}
+function checkRInput(){
+  const w=document.getElementById('r-written');
+  const a1=document.getElementById('r-ans1');
+  if(w&&w.value.trim().length>0) document.getElementById('btn-rn').disabled=false;
+  if(a1&&a1.value.trim().length>0) document.getElementById('btn-rn').disabled=false;
+}
+
+function handleRNext(){
+  const rQ = READING_QS[rQIdx];
+  let correct=false, response='', marksAwarded=0;
+
+  if(rQ.t==='mcq'){
+    if(rSel===null) return;
+    response = rQ.o[rSel];
+    correct = rSel===rQ.c;
+    marksAwarded = correct?rQ.marks:0;
+  } else if(rQ.t==='short'){
+    const el=document.getElementById('r-written');
+    if(!el||!el.value.trim()) return;
+    response=el.value.trim();
+    const acc=rQ.a.split('|');
+    correct=acc.some(a=>response.toLowerCase().includes(a.toLowerCase()));
+    marksAwarded=correct?rQ.marks:0;
+  } else if(rQ.t==='multi'){
+    const a1=(document.getElementById('r-ans1')||{value:''}).value.trim();
+    const a2=(document.getElementById('r-ans2')||{value:''}).value.trim();
+    if(!a1&&!a2) return;
+    response=a1+' | '+a2;
+    const acc=rQ.a.split('|');
+    let got=0;
+    if(a1&&acc.some(a=>a1.toLowerCase().includes(a.toLowerCase()))) got++;
+    if(a2&&acc.some(a=>a2.toLowerCase().includes(a.toLowerCase()))) got++;
+    marksAwarded=Math.min(got,rQ.marks);
+    correct=marksAwarded>=rQ.marks;
+  } else if(rQ.t==='multi2'){
+    if(rMultiSel.size<2) return;
+    const letters=['A','B','C','D','E'];
+    response=[...rMultiSel].map(i=>letters[i]).join('+');
+    const acc=rQ.a.split('|');
+    const selLetters=[...rMultiSel].map(i=>letters[i]);
+    correct=acc.every(a=>selLetters.includes(a))&&selLetters.every(a=>acc.includes(a));
+    marksAwarded=correct?rQ.marks:0;
+  }
+
+  rScores.push({n:rQ.n,correct,marks:marksAwarded,maxMarks:rQ.marks,response,q:rQ.q});
+  rTotalMarks+=marksAwarded;
+  rSel=null; rMultiSel=new Set();
+  rQIdx++;
+  if(rQIdx>=READING_QS.length){doneR();return;}
+  loadReadingQ();
+}
+
+function doneR(){
+  // Determine level from score
+  let readingLevel='Entry 1';
+  if(rTotalMarks>=26) readingLevel='Level 2';
+  else if(rTotalMarks>=20) readingLevel='Level 1';
+  else if(rTotalMarks>=14) readingLevel='Entry 3';
+  else if(rTotalMarks>=8) readingLevel='Entry 2';
+  learner.readingScore=rTotalMarks;
+  learner.readingLevel=readingLevel;
+  learner.readingScores=rScores; // Store Q-by-Q for GAS submission
+  // Submit reading to GAS (deterministic — no AI needed)
+  const readingPayload = {
+    sid:          learner.sid,
+    firstName:    learner.fn,
+    surname:      learner.sn,
+    site:         learner.site,
+    vocational:   learner.voc,
+    tutor:        learner.tutor || '',
+    subject:      'English',
+    module:       'Reading',
+    level:        readingLevel,
+    task:         'Reading Assessment',
+    format:       'Sequential MCQ/Short Answer',
+    question:     '30-question diagnostic reading assessment',
+    responsePlain:JSON.stringify(rScores),
+    wordCount:    0,
+    duration:     moduleTimings.reading || (globalSecs - (moduleStarts.reading||0)),
+    isApprentice: true,
+    tutorContext: `Reading score: ${rTotalMarks}/33`
+  };
+  gasRun('submitEnglishResponse',[readingPayload],null,function(err){ console.error('Reading submit error:', err); });
+  markDone('reading');backToMods();
+}
+
+// ═══════════════ ENGLISH WRITING ═══════════════
+function initWriting(){
+  const task=getWritingTask(learner.voc||'');
+  document.getElementById('w-prompt').innerHTML=`
+    <p class="eyebrow" style="margin-bottom:8px;">Read this first</p>
+    <div class="stimulus-box overlay-target">${task.stimulus}</div>
+    <p style="font-size:.875rem;font-weight:700;margin:.75rem 0 .5rem;">Your Task</p>
+    <p style="font-size:.9rem;line-height:1.7;">${task.task}</p>`;
+  document.getElementById('wl-txt').textContent=`Aim for ${task.wl}`;
+  document.getElementById('w-ed').innerHTML='';
+  document.getElementById('wc').textContent='0 words';
+  writingSnapshotTaken=false;writingSnapshot=null;
+  document.getElementById('jcq-w').classList.remove('show');
+  applyOv();
+}
+function fmt(cmd){document.getElementById('w-ed').focus();document.execCommand(cmd,false,null);}
+function handleTab(e){if(e.key==='Tab'){e.preventDefault();document.execCommand('insertHTML',false,'&nbsp;&nbsp;&nbsp;&nbsp;');}}
+function onWInput(){
+  const t=document.getElementById('w-ed').innerText.trim();
+  const w=t?t.split(/\s+/).filter(x=>x.length>0).length:0;
+  document.getElementById('wc').textContent=`${w} word${w!==1?'s':''}`;
+}
+
+function submitWriting(){
+  const ed = document.getElementById('w-ed');
+  const rawText = ed ? (ed.innerText||ed.textContent||'').trim() : '';
+  if(rawText.length < 10){ alert("Please write a response before submitting."); return; }
+  const wordCount = rawText.trim().split(/\s+/).filter(Boolean).length;
+  learner.writingRaw = rawText;
+  learner.writingWordCount = wordCount;
+  learner.writingSubmittedAt = new Date().toISOString();
+  showLoad("Submitting writing — AI marking in progress…");
+
+  const task = getWritingTask(learner.voc||'');
+  const payload = {
+    sid:          learner.sid,
+    firstName:    learner.fn,
+    surname:      learner.sn,
+    site:         learner.site,
+    vocational:   learner.voc,
+    tutor:        learner.tutor || '',
+    subject:      'English',
+    module:       'Writing',
+    level:        learner.enLevel || '',
+    task:         'Task 2 — Extended Writing',
+    format:       'Review',
+    question:     task.task.replace(/<[^>]+>/g,'').trim(),
+    responsePlain:rawText,
+    wordCount:    wordCount,
+    duration:     moduleTimings.writing || (globalSecs - (moduleStarts.writing||0)),
+    isApprentice: true,
+    tutorContext: `Reading score: ${learner.readingScore||0}/33 (${learner.readingLevel||'unknown'})`
+  };
+
+  gasRun('submitEnglishResponse',[payload],function(result){
+    hideLoad();
+    if(result && result.aiResult) learner.writingAIResult = result.aiResult;
+    markDone('writing');
+    backToMods();
+  },function(err){
+    hideLoad();
+    console.error('Writing submit error:', err);
+    markDone('writing');
+    backToMods();
+  });
+}
+
+
+
+// ─── READING SPLIT TOGGLE ───────────────────────────────────────────────────
+let rSplitOn = true;
+function toggleRSplit(){
+  rSplitOn = !rSplitOn;
+  const rSplit  = document.getElementById('r-split');
+  const rTexts  = document.getElementById('r-texts');
+  const rQpanel = document.getElementById('r-qpanel');
+  const icon    = document.getElementById('r-split-icon');
+
+  if(rSplitOn){
+    // Side-by-side — icon shows split_scene_down (click → go stacked)
+    rSplit.style.flexDirection  = 'row';
+    rSplit.classList.add('is-split');
+    rTexts.style.width          = '50%';
+    rTexts.style.borderBottom   = 'none';
+    rTexts.style.borderRight    = '1px solid var(--border)';
+    rTexts.style.height         = 'calc(100vh - 110px)';
+    rQpanel.style.height        = 'calc(100vh - 110px)';
+    icon.textContent            = 'split_scene_down';
+  } else {
+    // Stacked — icon shows split_scene_right (click → go side-by-side)
+    rSplit.style.flexDirection  = 'column';
+    rSplit.classList.remove('is-split');
+    rTexts.style.width          = '100%';
+    rTexts.style.borderRight    = 'none';
+    rTexts.style.borderBottom   = '1px solid var(--border)';
+    rTexts.style.height         = '';
+    rQpanel.style.height        = '';
+    icon.textContent            = 'split_scene_right';
+  }
+}
+
+
+// ─── TIMER PILL TOGGLE ──────────────────────────────────────────────────────
+const timerPillStates = {};
+function toggleTimerPill(id){
+  const pill = document.getElementById('timer-pill-'+id);
+  const iconBtn = document.getElementById('timer-icon-btn-'+id);
+  if(!pill) return;
+  const isOpen = pill.classList.contains('open');
+  // Close all others first
+  document.querySelectorAll('.timer-pill').forEach(p => p.classList.remove('open'));
+  document.querySelectorAll('.timer-icon-btn').forEach(b => b.classList.remove('active'));
+  if(!isOpen){
+    pill.classList.add('open');
+    if(iconBtn) iconBtn.classList.add('active');
+  }
+}
+// ─── WRITING SPLIT TOGGLE ───────────────────────────────────────────────────
+let wSplitOn = true;
+function toggleWritingSplit(){
+  wSplitOn = !wSplitOn;
+  const wLayout       = document.getElementById('w-layout');
+  const promptPanel   = document.getElementById('w-prompt-panel');
+  const editorPanel   = document.getElementById('w-editor-panel');
+  const icon          = document.getElementById('w-split-icon');
+
+  if(wSplitOn){
+    // Side-by-side — icon split_scene_down (click → stacked)
+    wLayout.style.flexDirection     = 'row';
+    wLayout.classList.add('is-split');
+    promptPanel.style.width         = '45%';
+    promptPanel.style.borderBottom  = 'none';
+    promptPanel.style.borderRight   = '1px solid var(--border)';
+    promptPanel.style.height        = 'calc(100vh - 110px)';
+    editorPanel.style.height        = 'calc(100vh - 110px)';
+    editorPanel.style.flex          = 'none';
+    editorPanel.style.width         = '55%';
+    icon.textContent                = 'split_scene_right'; // in split mode
+  } else {
+    // Stacked — icon split_scene_right (click → side-by-side)
+    wLayout.style.flexDirection     = 'column';
+    wLayout.classList.remove('is-split');
+    promptPanel.style.width         = '100%';
+    promptPanel.style.borderRight   = 'none';
+    promptPanel.style.borderBottom  = '1px solid var(--border)';
+    promptPanel.style.height        = '';
+    editorPanel.style.height        = '';
+    editorPanel.style.flex          = '1';
+    editorPanel.style.width         = '';
+    icon.textContent                = 'split_scene_down'; // in stacked mode
+  }
+}
+
+// ─── READ ALOUD (Web Speech API) ────────────────────────────────────────────
+let ttsActive = false;
+let ttsUtterance = null;
+
+function getTextToRead(context){
+  if(context === 'reading'){
+    // Find the currently visible text panel and read only its content
+    // (the paragraphs/text below the source label, not the header row)
+    let txt = '';
+    ['r-text-a','r-text-b','r-text-c','r-text-d','r-text-e','r-text-f'].forEach(id => {
+      const el = document.getElementById(id);
+      if(el && el.style.display !== 'none'){
+        // Clone the panel, remove the header div (first child with the label+button)
+        const clone = el.cloneNode(true);
+        // Remove the injected header row (first div child containing the label and button)
+        const headerRow = clone.querySelector('div:first-child');
+        if(headerRow && headerRow.querySelector('button')) headerRow.remove();
+        // Remove any r-source-label spans (Text A / Source A badges) 
+        // — keep them for context but they're short
+        txt += (clone.innerText || clone.textContent || '').replace(/\s+/g,' ').trim();
+      }
+    });
+    return txt;
+  } else if(context === 'writing'){
+    const prompt = document.getElementById('w-prompt');
+    return prompt ? (prompt.innerText||'').replace(/\s+/g,' ').trim() : '';
+  }
+  return '';
+}
+
+function toggleReadAloud(context){
+  if(!('speechSynthesis' in window)){
+    alert('Read Aloud is not supported in this browser. Try Chrome or Edge with headphones.');
+    return;
+  }
+  const btnId = context === 'reading' ? 'btn-read-aloud-r' : 'btn-read-aloud-w';
+  const btn = document.getElementById(btnId);
+
+  if(ttsActive){
+    window.speechSynthesis.cancel();
+    ttsActive = false;
+    if(btn){ btn.style.background=''; btn.style.color=''; btn.style.borderColor=''; }
+    return;
+  }
+
+  const text = getTextToRead(context);
+  if(!text){ return; }
+
+  ttsUtterance = new SpeechSynthesisUtterance(text);
+  ttsUtterance.rate = 0.9;
+  ttsUtterance.pitch = 1;
+  ttsUtterance.lang = 'en-GB';
+  // TODO (Gemini API): Use Chirp HD voices via Vertex AI Text-to-Speech for natural TTS
+  ttsUtterance.onend = () => {
+    ttsActive = false;
+    const b = document.getElementById(btnId);
+    if(b){ b.style.background=''; b.style.color=''; b.style.borderColor=''; }
+  };
+  window.speechSynthesis.speak(ttsUtterance);
+  ttsActive = true;
+  if(btn){ btn.style.background='var(--teal)'; btn.style.color='white'; btn.style.borderColor='var(--teal)'; }
+}
+
+// Stop TTS when navigating away
+function stopTTS(){ if(ttsActive && 'speechSynthesis' in window){ window.speechSynthesis.cancel(); ttsActive=false; } }
+
+// ═══════════════ MATHEMATICS ═══════════════
+// mAns, mSel defined in IEG maths engine
+// Maths engine now in IEG_MQ block above
+
+// ═══════════════ INLINE CALCULATOR ═══════════════
+function toggleInlineCalc(){
+  calcInlineOpen = !calcInlineOpen;
+  document.getElementById('m-calc-panel').classList.toggle('open', calcInlineOpen);
+  var btn = document.getElementById('btn-open-calc');
+  if(btn){
+    btn.style.background = calcInlineOpen ? 'var(--grad)' : '';
+    btn.style.color = calcInlineOpen ? 'white' : '';
+    btn.style.borderColor = calcInlineOpen ? 'transparent' : '';
+  }
+}
+function openInlineCalc(){ if(!calcInlineOpen) toggleInlineCalc(); }
+function closeInlineCalc(){
+  calcInlineOpen=false;
+  document.getElementById('m-calc-panel').classList.remove('open');
+  var btn = document.getElementById('btn-open-calc');
+  if(btn){ btn.style.background=''; btn.style.color=''; btn.style.borderColor=''; }
+}
+function updateCIAdv(){
+  var adv=document.getElementById('ci-adv');
+  if(!adv) return;
+  if(mathsLevel === 'L2'){
+    adv.innerHTML = [
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-bottom:.4rem;">',
+      '<button class="ck ck-f" style="font-size:.75rem;" onclick="cc(\'√\')">&#x221a;</button>',
+      '<button class="ck ck-f" style="font-size:.75rem;" onclick="cc(\'x²\')">x&#178;</button>',
+      '<button class="ck ck-f" style="font-size:.75rem;" onclick="cc(\'(\')">&#40;</button>',
+      '<button class="ck ck-f" style="font-size:.75rem;" onclick="cc(\')\')">&rpar;</button>',
+      '</div>'
+    ].join('');
+  } else adv.innerHTML='';
+}
+
+let cs={d:'0',prev:null,op:null,fresh:false,tape:[]};
+function cc(key){
+  const scr=document.getElementById('ci-screen'),hist=document.getElementById('ci-hist');
+  let d=cs.d;
+  if(key==='AC'){cs={d:'0',prev:null,op:null,fresh:false,tape:cs.tape};hist.textContent='';scr.textContent='0';return;}
+  if(key==='±'){cs.d=String(parseFloat(d)*-1);scr.textContent=cs.d;return;}
+  if(key==='%'){cs.d=String(parseFloat(d)/100);scr.textContent=cs.d;return;}
+  if(key==='√'){cs.d=String(parseFloat(Math.sqrt(parseFloat(d)).toFixed(8)));scr.textContent=cs.d;return;}
+  if(key==='x²'){cs.d=String(Math.pow(parseFloat(d),2));scr.textContent=cs.d;return;}
+  if(['÷','×','−','+'].includes(key)){cs.prev=parseFloat(d);cs.op=key;cs.fresh=true;hist.textContent=`${d} ${key}`;return;}
+  if(key==='='){
+    if(cs.prev===null||!cs.op)return;
+    const a=cs.prev,b=parseFloat(d);let r;
+    if(cs.op==='÷')r=a/b;else if(cs.op==='×')r=a*b;else if(cs.op==='−')r=a-b;else r=a+b;
+    const rv=parseFloat(r.toFixed(10));
+    const entry=`${a} ${cs.op} ${b} = ${rv}`;
+    cs.tape.push(entry);if(cs.tape.length>5)cs.tape.shift();
+    document.getElementById('ci-tape').innerHTML=cs.tape.map(t=>`<div>${t}</div>`).join('');
+    cs.d=String(rv);cs.prev=null;cs.op=null;cs.fresh=false;hist.textContent=entry;scr.textContent=cs.d;return;
+  }
+  if(key==='.'){if(cs.fresh){cs.d='0.';cs.fresh=false;}else if(!d.includes('.'))cs.d=d+'.';scr.textContent=cs.d;return;}
+  if(cs.fresh){cs.d=key;cs.fresh=false;}else cs.d=d==='0'?key:d.length<12?d+key:d;
+  scr.textContent=cs.d;
+}
+document.addEventListener('keydown',e=>{
+  if(!calcInlineOpen)return;
+  const map={'0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9','.':'.','Enter':'=','=':'=','Backspace':'AC','+':'+','-':'−','*':'×','/':'÷'};
+  if(map[e.key]){e.preventDefault();cc(map[e.key]);}
+});
+
+// ═══════════════ ACCESSIBILITY ═══════════════
+function toggleA11y(){a11yOpen?closeA11y():openA11y();}
+function openA11y(){document.getElementById('a11y-bg').classList.add('open');a11yOpen=true;}
+function closeA11y(){document.getElementById('a11y-bg').classList.remove('open');a11yOpen=false;}
+function closeA11yOnBg(e){if(e.target===document.getElementById('a11y-bg'))closeA11y();}
+
+let curOv='none';
+function setOv(val,el){
+  document.querySelectorAll('.sw').forEach(s=>s.classList.remove('on'));
+  el.classList.add('on');curOv=val;
+  document.documentElement.style.setProperty('--overlay-tint',val==='none'?'transparent':val);
+  a11yRecord.overlay=val;
+  localStorage.setItem('ieg_ov',val);
+}
+function applyOv(){
+  document.documentElement.style.setProperty('--overlay-tint',curOv==='none'?'transparent':curOv);
+}
+function setFS(size,el){
+  el.parentElement.querySelectorAll('.sz').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  const sizes={normal:'16px',large:'18px',xlarge:'21px'};
+  document.documentElement.style.fontSize=sizes[size];
+  a11yRecord.fontSize=size;
+  localStorage.setItem('ieg_fs',size);
+}
+function setSp(size,el){
+  el.parentElement.querySelectorAll('.sz').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  const s={normal:'1.5',wide:'1.85',xwide:'2.2'};
+  document.body.style.lineHeight=s[size];
+  a11yRecord.spacing=size;
+  localStorage.setItem('ieg_sp',size);
+}
+function toggleDark(){
+  const d=document.documentElement.getAttribute('data-dark')==='true';
+  document.documentElement.setAttribute('data-dark',!d);
+  document.getElementById('tog-dark').classList.toggle('on',!d);
+  a11yRecord.darkMode=!d;
+  localStorage.setItem('ieg_dk',!d);
+}
+function toggleDys(){
+  const btn=document.getElementById('tog-dys'),on=btn.classList.contains('on');
+  btn.classList.toggle('on',!on);
+  if(!on){
+    let l=document.getElementById('dys-f');
+    if(!l){l=document.createElement('link');l.id='dys-f';l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/open-dyslexic-regular.css';document.head.appendChild(l);}
+    document.body.style.fontFamily="'OpenDyslexic',sans-serif";
+  } else document.body.style.fontFamily="'Montserrat',sans-serif";
+  a11yRecord.dyslexic=!on;
+  localStorage.setItem('ieg_dys',!on);
+}
+(function(){
+  const ov=localStorage.getItem('ieg_ov');if(ov&&ov!=='none'){curOv=ov;applyOv();}
+  const d=localStorage.getItem('ieg_dk');if(d==='true'){document.documentElement.setAttribute('data-dark','true');document.getElementById('tog-dark').classList.add('on');a11yRecord.darkMode=true;}
+  const fs=localStorage.getItem('ieg_fs');if(fs){const sizes={normal:'16px',large:'18px',xlarge:'21px'};document.documentElement.style.fontSize=sizes[fs];a11yRecord.fontSize=fs;}
+  const sp=localStorage.getItem('ieg_sp');if(sp){const s={normal:'1.5',wide:'1.85',xwide:'2.2'};document.body.style.lineHeight=s[sp];a11yRecord.spacing=sp;}
+  const dys=localStorage.getItem('ieg_dys');if(dys==='true')setTimeout(toggleDys,100);
+  const t=sessionStorage.getItem('ieg_t');if(t)globalSecs=parseInt(t)||0;
+})();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeA11y();});
+
+// ═══════════════════════════════════════════════════════════════════
+
+
+
+
+// ─── WELCOME WORD CYCLING ──────────────────────────────────────
+(function(){
+  const words = [
+    'Welcome',          // English
+    'Witamy',           // Polish
+    'Sveiki',           // Latvian / Lithuanian
+    'Sveicināti',       // Latvian (formal)
+    'Bem-vindos',       // Portuguese
+    'آپ کا سواگت ہے',    // Urdu
+    'Bienvenidos',      // Spanish
+    'Witaj',            // Polish (singular)
+    'Laipni lūdzam',    // Latvian
+    'Sveiki atvykę',    // Lithuanian
+    'Bienvenue',        // French
+    'Nau mai',          // Māori
+    'Benvenuti',        // Italian
+    'Croeso',           // Welsh
+    'Добре дошли',      // Bulgarian
+    'Добро пожаловать', // Russian
+    'Ласкаво просимо',  // Ukrainian
+    'स्वागत है',         // Hindi
+    '欢迎',              // Mandarin
+    'ようこそ',           // Japanese
+    'Chào mừng',        // Vietnamese
+    'خوش آمدید',        // Farsi
+  ];
+  let idx = 0;
+  const el = document.getElementById('welcome-word');
+  if(!el) return;
+
+  // Fade transition style
+  el.style.transition = 'opacity 0.5s ease';
+
+  function cycle(){
+    el.style.opacity = '0';
+    setTimeout(()=>{
+      idx = (idx + 1) % words.length;
+      el.textContent = words[idx];
+      el.style.opacity = '1';
+    }, 500);
+  }
+
+  // Start cycling after 2s, every 2.5s
+  setTimeout(()=>{ setInterval(cycle, 2500); }, 2000);
+})();
+
+
+// ═══════════════ HERO DRAWER ═══════════════
+function openLoginDrawer(){
+  const drawer = document.getElementById('login-drawer');
+  // Add '%' to the 0 so the browser applies the CSS correctly
+  drawer.style.transform = 'translate(-50%, 0%)';
+  document.body.style.overflow = 'hidden';
+}
+function closeLoginDrawer(){
+  const drawer = document.getElementById('login-drawer');
+  drawer.style.transform = 'translate(-50%, 100%)';
+  document.body.style.overflow = '';
+}
+
+// voc-wrap reveal is now inside selectSite() directly
+
+// Swipe down to close drawer
+(function(){
+  let startY = 0;
+  const drawer = document.getElementById('login-drawer');
+  if(!drawer) return;
+  drawer.addEventListener('touchstart', e => { startY = e.touches[0].clientY; }, {passive:true});
+  drawer.addEventListener('touchend', e => {
+    const dy = e.changedTouches[0].clientY - startY;
+    if(dy > 80) closeLoginDrawer();
+  }, {passive:true});
+})();
+
+</script>
+</body>
+</html>
